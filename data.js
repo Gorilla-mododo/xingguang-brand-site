@@ -149,19 +149,19 @@ window.SITE_DATA = {
      ------------------------------------------------------------------------ */
   films: [
     {
-      id: "film-01",
-      title: "《玉见梁辰鱼2之昆剧起源》",
-      category: "AI 仿真人微短剧 · 12 集",
+      id: "film-00",
+      title: "新春贺岁短片",
+      category: "AIGC 短片 · 新春贺岁",
       role: "导演",
-      year: "2026",
-      duration: "12 集",
+      year: "新春贺岁",
+      duration: "短片",
       featured: true,
-      accent: "linear-gradient(135deg, #081229 0%, #2a1458 55%, #00d4ff 100%)",
+      accent: "linear-gradient(135deg, #26060a 0%, #7a1420 52%, #ffb84d 100%)",
       summary:
-        "12 集 AI 仿真人微短剧，以昆剧起源为题材，国家重点微短剧备案。2026 年于红果、江苏卫视及各大流媒体平台播出，是 AIGC 影视工业化管线从剧本、分镜到成片全流程落地的成例。",
-      tags: ["国家重点微短剧备案", "AI 仿真人", "已播出 · 红果 / 江苏卫视"],
-      videoType: "demo",
-      videoUrl: "", // 填入 .mp4 直链或 B站 iframe src 后，把 videoType 改为 "mp4" 或 "iframe"
+        "刘骏制作的 AIGC 新春贺岁短片，发布于 YouTube 频道「AI Gorilla's Virtual Theater」，点开即可在本站直接播放。",
+      tags: ["AIGC 短片", "新春贺岁", "YouTube 已发布"],
+      videoType: "iframe",
+      videoUrl: "https://www.youtube.com/embed/TTGBnDUEGZ0", // 新春贺岁短片（Paul 2026-11-29 指定，替换无片源的玉见梁辰鱼2卡片）
     },
     {
       id: "film-01b",
