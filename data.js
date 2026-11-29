@@ -133,6 +133,7 @@ window.SITE_DATA = {
         wechatName: "勇者与史莱姆",
         wechatTip: "微信小游戏版本已完成备案，提审后开放；可先在 TapTap 关注本作",
         taptap: "https://www.taptap.cn/app/1103725",
+        qrImage: "assets/minicode-slimes.png", // 官方小程序码（Paul 2026-11-29 提供）
       },
       qrImage: "assets/qr-taptap-slimes.png",
       qrLabel: "扫码打开 TapTap 页面",
