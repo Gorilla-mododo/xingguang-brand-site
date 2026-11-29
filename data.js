@@ -155,6 +155,36 @@ window.SITE_DATA = {
       videoUrl: "", // 填入 .mp4 直链或 B站 iframe src 后，把 videoType 改为 "mp4" 或 "iframe"
     },
     {
+      id: "film-01b",
+      title: "《大中华美食记》",
+      category: "红果自制漫剧 · 美食题材",
+      role: "独立制作",
+      year: "已上线",
+      duration: "红果平台",
+      featured: false,
+      accent: "linear-gradient(135deg, #1c0d02 0%, #6e3410 55%, #ffb84d 100%)",
+      summary:
+        "红果平台自制漫剧，美食题材。由刘骏一人独立完成编剧与制作全流程，现已在红果上线。",
+      tags: ["红果自制漫剧", "独立制作", "已上线"],
+      videoType: "demo",
+      videoUrl: "",
+    },
+    {
+      id: "film-01c",
+      title: "《无间修者》",
+      category: "红果自制漫剧 · 修仙题材",
+      role: "独立制作",
+      year: "已上线",
+      duration: "红果平台",
+      featured: false,
+      accent: "linear-gradient(135deg, #0a0f1e 0%, #274156 55%, #8ad0ff 100%)",
+      summary:
+        "红果平台自制漫剧，修仙题材。由刘骏一人独立完成编剧与制作全流程，现已在红果上线。",
+      tags: ["红果自制漫剧", "独立制作", "已上线"],
+      videoType: "demo",
+      videoUrl: "",
+    },
+    {
       id: "film-02",
       title: "院线与长篇动画代表作",
       category: "院线动画电影 / 长篇动画系列",
