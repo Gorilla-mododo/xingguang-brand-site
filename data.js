@@ -203,10 +203,25 @@ window.SITE_DATA = {
       featured: false,
       accent: "linear-gradient(135deg, #1f1024 0%, #7a1c4b 55%, #ff6b4a 100%)",
       summary:
-        "院线动画电影《潜艇总动员之时光宝盒》（主笔编剧/策划，票房约 3500 万元）；三丽鸥动画剧集（编剧）；动画剧集《我是缤果》（编剧和导演）。长篇叙事结构与商业节奏的成熟把控，是咨询业务的方法论来源。",
-      tags: ["院线票房约 3500 万", "三丽鸥 / 阿里巴巴", "《我是缤果》"],
+        "院线动画电影《潜艇总动员之时光宝盒》（主笔编剧/策划，票房约 3500 万元）；三丽鸥动画剧集（编剧）。长篇叙事结构与商业节奏的成熟把控，是咨询业务的方法论来源。",
+      tags: ["院线票房约 3500 万", "三丽鸥 / 阿里巴巴", "主笔编剧 / 策划"],
       videoType: "iframe",
       videoUrl: "https://player.bilibili.com/player.html?bvid=BV1xK4y1H7Gr&page=1", // 《潜艇总动员之时光宝盒》终极预告 B站嵌入（Paul 2026-11-29 提供）
+    },
+    {
+      id: "film-02b",
+      title: "《我是缤果》",
+      category: "动画剧集",
+      role: "编剧和导演",
+      year: "动画剧集",
+      duration: "前 10 集",
+      featured: false,
+      accent: "linear-gradient(135deg, #241203 0%, #8a4b12 52%, #ffd23e 100%)",
+      summary:
+        "动画剧集《我是缤果》，刘骏担任编剧和导演。点开可在本站直接播放 B站版前 10 集。",
+      tags: ["动画剧集", "编剧和导演", "B站可看"],
+      videoType: "iframe",
+      videoUrl: "https://player.bilibili.com/player.html?bvid=BV1Qx411C7CX&page=1", // 《我是缤果》前10集 B站嵌入（Paul 2026-11-29 提供）
     },
     {
       id: "film-03",
