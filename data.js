@@ -25,7 +25,7 @@ window.SITE_DATA = {
     contact: {
       phone: "159 6177 2932",
       email: "15304767@qq.com",
-      wechatId: "159 6177 2932", // 暂填手机号（微信可通过手机号搜索添加）；如有独立微信号请替换此行
+      wechatId: "mododo163",
       wechatNote: "添加时请备注「合作方向 + 机构/称呼」",
     },
     portfolioLinks: [
