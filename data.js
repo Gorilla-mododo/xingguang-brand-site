@@ -220,8 +220,8 @@ window.SITE_DATA = {
       summary:
         "原创漫画 IP，累计点击 20 亿+，验证了从角色设定、世界观到长线连载叙事的完整 IP 孵化能力（版权已售出，本站仅作作者履历展示）。",
       tags: ["原创 IP", "20 亿+ 点击", "长线连载叙事"],
-      videoType: "demo",
-      videoUrl: "",
+      videoType: "iframe",
+      videoUrl: "https://player.bilibili.com/player.html?bvid=BV1gyRnBLEvW&page=1", // 《影子猫动画 片花》B站嵌入（Paul 2026-11-29 提供）
     },
     {
       id: "film-05",
