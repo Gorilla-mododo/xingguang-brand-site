@@ -55,8 +55,9 @@ window.SITE_DATA = {
       highlights: ["100+ 分支节点", "30+ 结局", "单周目 9–12 小时"],
       platforms: ["steam"],
       links: {
-        // Steam 商店页尚未创建；企划案与 60 秒实机预告经页内「发行商专属通道」索取，不在此放占位链接
+        // Steam 商店页尚未创建；企划案经页内「发行商专属通道」索取，不在此放占位链接
       },
+      trailerEmbed: "https://drive.google.com/file/d/1TVUJu83dFGyxTYL3jAZeqcU9RMMHGCwl/preview", // 红棍 60 秒实机预告（Google Drive 公开预览）
     },
     {
       id: "game-02",
@@ -74,6 +75,8 @@ window.SITE_DATA = {
       links: {
         steam: "https://store.steampowered.com/app/5472470/",
       },
+      qrImage: "assets/qr-steam-armored.png",
+      qrLabel: "扫码打开 Steam 商店页",
     },
     {
       id: "game-03",
@@ -91,6 +94,8 @@ window.SITE_DATA = {
       links: {
         steam: "https://store.steampowered.com/app/5496900/",
       },
+      qrImage: "assets/qr-steam-pawnshop.png",
+      qrLabel: "扫码打开 Steam 商店页",
     },
     {
       id: "game-04",
@@ -128,6 +133,8 @@ window.SITE_DATA = {
         wechatTip: "微信小游戏版本已完成备案，提审后开放；可先在 TapTap 关注本作",
         taptap: "https://www.taptap.cn/app/1103725",
       },
+      qrImage: "assets/qr-taptap-slimes.png",
+      qrLabel: "扫码打开 TapTap 页面",
     },
   ],
 

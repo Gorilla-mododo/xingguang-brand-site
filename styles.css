@@ -1898,3 +1898,37 @@ main {
     align-items: flex-start;
   }
 }
+
+/* --- Game QR rows, trailer button, real QR images (added 2026-11-29) --- */
+.game-qr-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.game-qr-row img {
+  width: 76px;
+  height: 76px;
+  background: #fff;
+  padding: 5px;
+  border-radius: 10px;
+  flex: none;
+}
+.game-qr-row span {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.plat-trailer {
+  background: rgba(255, 159, 67, 0.14);
+  border-color: rgba(255, 159, 67, 0.55);
+  color: #ffb37a;
+  cursor: pointer;
+}
+.qr-real {
+  width: 180px;
+  height: 180px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 12px;
+}

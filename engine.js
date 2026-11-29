@@ -70,6 +70,11 @@
             `<button type="button" class="plat-btn plat-wechat" data-wechat-game="${g.id}">微信小游戏</button>`
           );
         }
+        if (g.trailerEmbed) {
+          platBtns.push(
+            `<button type="button" class="plat-btn plat-trailer" data-trailer-game="${g.id}">▶ 看预告片</button>`
+          );
+        }
 
         return `
           <article class="game-card spotlight-card">
@@ -95,6 +100,7 @@
               <div class="platform-actions">
                 ${platBtns.join("")}
               </div>
+              ${g.qrImage ? `<div class="game-qr-row"><img src="${g.qrImage}" alt="${g.qrLabel || "二维码"}" loading="lazy" /><span>${g.qrLabel || ""}</span></div>` : ""}
             </div>
           </article>
         `;
@@ -108,6 +114,25 @@
       btn.addEventListener("click", () => {
         const game = DATA.games.find((x) => x.id === btn.dataset.wechatGame);
         if (game) openWechatModal(game);
+      });
+    });
+
+    // Bind trailer buttons (opens the cinema modal with the embedded trailer)
+    gamesGrid.querySelectorAll("[data-trailer-game]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const game = DATA.games.find((x) => x.id === btn.dataset.trailerGame);
+        if (game && game.trailerEmbed) {
+          openVideoModal({
+            category: "互动影游 · INTERACTIVE FILM-GAME",
+            role: "出品 / 发行合作接洽中",
+            title: game.title,
+            year: "2027",
+            duration: "预告片 01:00",
+            summary: game.pitch,
+            videoType: "iframe",
+            videoUrl: game.trailerEmbed,
+          });
+        }
       });
     });
   }
@@ -432,6 +457,16 @@
   function openWechatModal(game) {
     currentWechatGameName = game.links.wechatName || game.title;
     document.getElementById("wechatModalTitle").textContent = currentWechatGameName;
+    const descEl = document.getElementById("wechatModalDesc");
+    if (descEl) descEl.textContent = game.pitch || "";
+    const frame = document.querySelector(".qr-frame");
+    if (frame) {
+      if (game.links.qrImage) {
+        frame.innerHTML = `<img src="${game.links.qrImage}" alt="小程序码" class="qr-real" />`;
+      } else {
+        frame.innerHTML = `<div class="qr-grid" aria-hidden="true"></div><span class="mono">小程序码待补<br /><small>请在微信搜索小游戏名称体验</small></span>`;
+      }
+    }
     document.getElementById("wechatModalTip").textContent =
       game.links.wechatTip || "在微信中搜索该小游戏名称即可直接体验。";
     wechatModal.classList.add("open");
