@@ -235,8 +235,8 @@ window.SITE_DATA = {
       summary:
         "以 AI 小猫短视频与 AI 动画为主要内容的 YouTube 频道，订阅已超 5 万，是猩光闪闪 AIGC 短视频产能与海外受众运营的持续试验场。频道链接见页脚外链矩阵。",
       tags: ["AI 小猫短视频", "AI 动画", "海外受众运营"],
-      videoType: "demo",
-      videoUrl: "",
+      videoType: "iframe",
+      videoUrl: "https://www.youtube.com/embed/LE6hF15KDs0", // 频道代表作《宋府佳事1》（Paul 2026-11-29 指定）
     },
   ],
 
