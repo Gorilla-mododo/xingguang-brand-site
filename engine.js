@@ -216,9 +216,11 @@
 
   // 2.5 Populate Contact Info & Portfolio Links
   const { phone, email, wechatId } = DATA.profile.contact;
-  const cleanPhone = phone.replace(/[^0-9+]/g, "");
-  document.getElementById("contactPhoneText").textContent = phone;
-  document.getElementById("callPhoneLink").href = `tel:${cleanPhone}`;
+  const cleanPhone = (phone || "").replace(/[^0-9+]/g, "");
+  const phoneTextEl = document.getElementById("contactPhoneText");
+  if (phoneTextEl) phoneTextEl.textContent = phone;
+  const callLinkEl = document.getElementById("callPhoneLink");
+  if (callLinkEl) callLinkEl.href = `tel:${cleanPhone}`;
   document.getElementById("contactEmailText").textContent = email;
   document.getElementById("mailLink").href = `mailto:${email}`;
   document.getElementById("contactWechatText").textContent = wechatId;

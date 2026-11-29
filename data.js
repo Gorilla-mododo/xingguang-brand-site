@@ -23,7 +23,7 @@ window.SITE_DATA = {
       location: "中国 · 无锡 / 面向全国及海外远程协作",
     },
     contact: {
-      phone: "159 6177 2932",
+      phone: "", // Paul 2026-11-29 要求：网站不公开手机号，联系走邮箱 / 微信 / 询盘表单
       email: "15304767@qq.com",
       wechatId: "mododo163",
       wechatNote: "添加时请备注「合作方向 + 机构/称呼」",
