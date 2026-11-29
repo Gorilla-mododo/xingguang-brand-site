@@ -57,7 +57,9 @@ window.SITE_DATA = {
       links: {
         // Steam 商店页尚未创建；企划案经页内「发行商专属通道」索取，不在此放占位链接
       },
-      trailerEmbed: "https://drive.google.com/file/d/1TVUJu83dFGyxTYL3jAZeqcU9RMMHGCwl/preview", // 红棍 60 秒实机预告（Google Drive 公开预览）
+      trailerType: "iframe", // 红棍 60 秒实机预告（Google Drive 公开预览）
+      trailerUrl: "https://drive.google.com/file/d/1TVUJu83dFGyxTYL3jAZeqcU9RMMHGCwl/preview",
+      trailerLabel: "预告片 01:00",
     },
     {
       id: "game-02",
@@ -77,6 +79,9 @@ window.SITE_DATA = {
       },
       qrImage: "assets/qr-steam-armored.png",
       qrLabel: "扫码打开 Steam 商店页",
+      trailerType: "hls", // Steam 商店宣传片（Akamai HLS 流，经 hls.js 播放）
+      trailerUrl: "https://video.akamai.steamstatic.com/store_trailers/5472470/379774034/114cf1c2c7d023cc346b9131437f6ae2e24181b6/1792633057/hls_264_master.m3u8",
+      trailerLabel: "Steam 宣传片",
     },
     {
       id: "game-03",
@@ -96,6 +101,9 @@ window.SITE_DATA = {
       },
       qrImage: "assets/qr-steam-pawnshop.png",
       qrLabel: "扫码打开 Steam 商店页",
+      trailerType: "hls", // Steam 商店宣传片（Akamai HLS 流，经 hls.js 播放）
+      trailerUrl: "https://video.akamai.steamstatic.com/store_trailers/5496900/502305303/133c4daa0c3b9b3d6c87ef2873ad731a8b60eaea/1792937323/hls_264_master.m3u8",
+      trailerLabel: "Steam 宣传片",
     },
     {
       id: "game-04",

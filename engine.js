@@ -70,7 +70,7 @@
             `<button type="button" class="plat-btn plat-wechat" data-wechat-game="${g.id}">微信小游戏</button>`
           );
         }
-        if (g.trailerEmbed) {
+        if (g.trailerUrl) {
           platBtns.push(
             `<button type="button" class="plat-btn plat-trailer" data-trailer-game="${g.id}">▶ 看预告片</button>`
           );
@@ -121,16 +121,16 @@
     gamesGrid.querySelectorAll("[data-trailer-game]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const game = DATA.games.find((x) => x.id === btn.dataset.trailerGame);
-        if (game && game.trailerEmbed) {
+        if (game && game.trailerUrl) {
           openVideoModal({
-            category: "互动影游 · INTERACTIVE FILM-GAME",
-            role: "出品 / 发行合作接洽中",
+            category: "游戏预告 · GAME TRAILER",
+            role: game.genre || "",
             title: game.title,
-            year: "2027",
-            duration: "预告片 01:00",
+            year: game.year || "",
+            duration: game.trailerLabel || "预告片",
             summary: game.pitch,
-            videoType: "iframe",
-            videoUrl: game.trailerEmbed,
+            videoType: game.trailerType || "iframe",
+            videoUrl: game.trailerUrl,
           });
         }
       });
@@ -433,6 +433,16 @@
 
     if (film.videoType === "mp4" && film.videoUrl) {
       videoStage.innerHTML = `<video src="${film.videoUrl}" controls autoplay playsinline></video>`;
+    } else if (film.videoType === "hls" && film.videoUrl) {
+      videoStage.innerHTML = `<video id="hlsVideo" controls autoplay playsinline></video>`;
+      const vid = document.getElementById("hlsVideo");
+      if (window.Hls && Hls.isSupported()) {
+        const hls = new Hls();
+        hls.loadSource(film.videoUrl);
+        hls.attachMedia(vid);
+      } else {
+        vid.src = film.videoUrl; // Safari 原生支持 HLS
+      }
     } else if (film.videoType === "iframe" && film.videoUrl) {
       videoStage.innerHTML = `<iframe src="${film.videoUrl}" allowfullscreen allow="autoplay; fullscreen"></iframe>`;
     } else {
@@ -482,7 +492,11 @@
     if (!el) return;
     el.classList.remove("open");
     el.setAttribute("aria-hidden", "true");
-    if (id === "videoModal") stopDemoReel();
+    if (id === "videoModal") {
+      stopDemoReel();
+      const stage = document.getElementById("videoStage");
+      if (stage) stage.innerHTML = ""; // 关闭时清空播放器，停止视频/音频
+    }
   }
 
   document.querySelectorAll("[data-close]").forEach((btn) => {
