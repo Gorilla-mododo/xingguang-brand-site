@@ -205,8 +205,8 @@ window.SITE_DATA = {
       summary:
         "院线动画电影《潜艇总动员之时光宝盒》（主笔编剧/策划，票房约 3500 万元）；三丽鸥动画剧集（编剧）；动画剧集《我是缤果》（编剧和导演）。长篇叙事结构与商业节奏的成熟把控，是咨询业务的方法论来源。",
       tags: ["院线票房约 3500 万", "三丽鸥 / 阿里巴巴", "《我是缤果》"],
-      videoType: "demo",
-      videoUrl: "",
+      videoType: "iframe",
+      videoUrl: "https://player.bilibili.com/player.html?bvid=BV1xK4y1H7Gr&page=1", // 《潜艇总动员之时光宝盒》终极预告 B站嵌入（Paul 2026-11-29 提供）
     },
     {
       id: "film-03",
