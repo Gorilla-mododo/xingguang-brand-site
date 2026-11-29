@@ -175,8 +175,8 @@ window.SITE_DATA = {
       summary:
         "红果平台自制漫剧，美食题材。由刘骏一人独立完成编剧与制作全流程，现已在红果上线。",
       tags: ["红果自制漫剧", "独立制作", "已上线"],
-      videoType: "demo",
-      videoUrl: "",
+      videoType: "iframe",
+      videoUrl: "https://www.youtube.com/embed/qbhejAM57I8", // 《大中华美食记第10集》YouTube 版（Paul 2026-11-29 指定）
     },
     {
       id: "film-01c",
