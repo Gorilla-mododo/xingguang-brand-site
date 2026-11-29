@@ -113,6 +113,7 @@ window.SITE_DATA = {
       links: {
         wechatName: "小机器人送外卖",
         wechatTip: "打开微信 → 搜索小游戏「小机器人送外卖」即可直接开玩",
+        qrImage: "assets/minicode-delivery-bot.jpg", // 官方小程序码（Paul 2026-11-29 提供）
       },
     },
     {
