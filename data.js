@@ -79,6 +79,7 @@ window.SITE_DATA = {
       },
       qrImage: "assets/qr-steam-armored.png",
       qrLabel: "扫码打开 Steam 商店页",
+      poster: "assets/posters/steam-armored.jpg",
       trailerType: "hls", // Steam 商店宣传片（Akamai HLS 流，经 hls.js 播放）
       trailerUrl: "https://video.akamai.steamstatic.com/store_trailers/5472470/379774034/114cf1c2c7d023cc346b9131437f6ae2e24181b6/1792633057/hls_264_master.m3u8",
       trailerLabel: "Steam 宣传片",
@@ -101,6 +102,7 @@ window.SITE_DATA = {
       },
       qrImage: "assets/qr-steam-pawnshop.png",
       qrLabel: "扫码打开 Steam 商店页",
+      poster: "assets/posters/steam-pawnshop.jpg",
       trailerType: "hls", // Steam 商店宣传片（Akamai HLS 流，经 hls.js 播放）
       trailerUrl: "https://video.akamai.steamstatic.com/store_trailers/5496900/502305303/133c4daa0c3b9b3d6c87ef2873ad731a8b60eaea/1792937323/hls_264_master.m3u8",
       trailerLabel: "Steam 宣传片",
@@ -170,6 +172,7 @@ window.SITE_DATA = {
       tags: ["AIGC 短片", "新春贺岁", "YouTube 已发布"],
       videoType: "iframe",
       videoUrl: "https://www.youtube.com/embed/TTGBnDUEGZ0", // 新春贺岁短片（Paul 2026-11-29 指定，替换无片源的玉见梁辰鱼2卡片）
+      poster: "assets/posters/yt-spring.jpg",
     },
     {
       id: "film-01b",
@@ -185,6 +188,7 @@ window.SITE_DATA = {
       tags: ["红果自制漫剧", "独立制作", "已上线"],
       videoType: "iframe",
       videoUrl: "https://www.youtube.com/embed/qbhejAM57I8", // 《大中华美食记第10集》YouTube 版（Paul 2026-11-29 指定）
+      poster: "assets/posters/yt-food.jpg",
     },
     {
       id: "film-01c",
@@ -200,6 +204,7 @@ window.SITE_DATA = {
       tags: ["红果自制漫剧", "独立制作", "已上线"],
       videoType: "iframe",
       videoUrl: "https://www.youtube.com/embed/J-absJt8rAE", // 《无间修者第1集》YouTube 版（Paul 2026-11-29 指定）
+      poster: "assets/posters/yt-wujian.jpg",
     },
     {
       id: "film-02",
@@ -215,6 +220,7 @@ window.SITE_DATA = {
       tags: ["院线票房约 3500 万", "三丽鸥 / 阿里巴巴", "主笔编剧 / 策划"],
       videoType: "iframe",
       videoUrl: "https://player.bilibili.com/player.html?bvid=BV1xK4y1H7Gr&page=1", // 《潜艇总动员之时光宝盒》终极预告 B站嵌入（Paul 2026-11-29 提供）
+      poster: "assets/posters/bili-submarine.jpg",
     },
     {
       id: "film-02b",
@@ -230,6 +236,7 @@ window.SITE_DATA = {
       tags: ["动画剧集", "编剧和导演", "B站可看"],
       videoType: "iframe",
       videoUrl: "https://player.bilibili.com/player.html?bvid=BV1Qx411C7CX&page=1", // 《我是缤果》前10集 B站嵌入（Paul 2026-11-29 提供）
+      poster: "assets/posters/bili-bingo.jpg",
     },
     {
       id: "film-03",
@@ -245,6 +252,7 @@ window.SITE_DATA = {
       tags: ["原创 IP", "20 亿+ 点击", "长线连载叙事"],
       videoType: "iframe",
       videoUrl: "https://player.bilibili.com/player.html?bvid=BV1gyRnBLEvW&page=1", // 《影子猫动画 片花》B站嵌入（Paul 2026-11-29 提供）
+      poster: "assets/posters/bili-shadowcat.jpg",
     },
     {
       id: "film-05",
@@ -260,6 +268,7 @@ window.SITE_DATA = {
       tags: ["AI 小猫短视频", "AI 动画", "海外受众运营"],
       videoType: "iframe",
       videoUrl: "https://www.youtube.com/embed/LE6hF15KDs0", // 频道代表作《宋府佳事1》（Paul 2026-11-29 指定）
+      poster: "assets/posters/yt-channel.jpg",
     },
   ],
 

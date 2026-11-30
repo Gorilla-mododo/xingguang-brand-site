@@ -79,6 +79,7 @@
         return `
           <article class="game-card spotlight-card">
             <div class="game-cover" style="background: ${g.accent};">
+              ${g.poster ? `<img class="cover-img" src="${g.poster}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
               <div class="game-cover-top">
                 <span class="cover-tag">${g.coverTag}</span>
                 <span class="cover-tag">${g.year}</span>
@@ -131,6 +132,7 @@
             summary: game.pitch,
             videoType: game.trailerType || "iframe",
             videoUrl: game.trailerUrl,
+            poster: game.poster || "",
           });
         }
       });
@@ -157,6 +159,7 @@
         (f) => `
         <article class="film-card spotlight-card ${f.featured ? "featured" : ""}">
           <div class="film-thumb" style="background: ${f.accent};" data-play-film="${f.id}">
+            ${f.poster ? `<img class="cover-img" src="${f.poster}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
             <div class="film-thumb-top">
               <span class="cover-tag">${f.category}</span>
               <span class="cover-tag">${f.year} · ${f.duration}</span>
@@ -432,9 +435,9 @@
     document.getElementById("videoModalDesc").textContent = film.summary;
 
     if (film.videoType === "mp4" && film.videoUrl) {
-      videoStage.innerHTML = `<video src="${film.videoUrl}" controls autoplay playsinline></video>`;
+      videoStage.innerHTML = `<video src="${film.videoUrl}" ${film.poster ? `poster="${film.poster}"` : ""} controls autoplay playsinline></video>`;
     } else if (film.videoType === "hls" && film.videoUrl) {
-      videoStage.innerHTML = `<video id="hlsVideo" controls autoplay playsinline></video>`;
+      videoStage.innerHTML = `<video id="hlsVideo" ${film.poster ? `poster="${film.poster}"` : ""} controls autoplay playsinline></video>`;
       const vid = document.getElementById("hlsVideo");
       if (window.Hls && Hls.isSupported()) {
         const hls = new Hls();

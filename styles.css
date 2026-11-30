@@ -1932,3 +1932,22 @@ main {
   padding: 8px;
   border-radius: 12px;
 }
+
+/* --- Cover preview images (added 2026-11-30) --- */
+.cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.film-thumb,
+.game-cover {
+  overflow: hidden;
+}
+.game-cover-top,
+.game-cover-bottom {
+  position: relative;
+  z-index: 2;
+}
