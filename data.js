@@ -60,6 +60,7 @@ window.SITE_DATA = {
       trailerType: "iframe", // 红棍 60 秒实机预告（Google Drive 公开预览）
       trailerUrl: "https://drive.google.com/file/d/1TVUJu83dFGyxTYL3jAZeqcU9RMMHGCwl/preview",
       trailerLabel: "预告片 01:00",
+      poster: "assets/posters/honggun.jpg",
     },
     {
       id: "game-02",
@@ -116,6 +117,7 @@ window.SITE_DATA = {
       year: "2026",
       accent: "linear-gradient(135deg, #062520 0%, #0d6e5b 50%, #00f0ff 100%)",
       coverTag: "WECHAT MINIGAME",
+      poster: "assets/posters/delivery-bot.jpg",
       pitch:
         "操控小机器人穿行城市街巷，把外卖准时送到每一位顾客手中。轻量、爽快、碎片时间随时来一单。",
       highlights: ["即点即玩零门槛", "碎片时间友好", "微信搜索直达"],
@@ -131,17 +133,18 @@ window.SITE_DATA = {
       title: "勇者与史莱姆",
       subtitle: "HERO & THE SLIMES",
       genre: "轻量冒险 RPG",
-      status: "微信小游戏待提审 · TapTap 可关注",
+      status: "微信小游戏已上线 · 即点即玩",
       year: "2026",
       accent: "linear-gradient(135deg, #1b0b33 0%, #581c87 52%, #ff2a85 100%)",
       coverTag: "WECHAT / TAPTAP",
+      poster: "assets/posters/slimes.jpg",
       pitch:
         "勇者与史莱姆的轻快冒险：单人轻量 RPG，海外网页版《Hero & the Slimes》同步推进中。",
       highlights: ["单人轻量 RPG", "微信 / TapTap 双端", "海外网页版同步推进"],
       platforms: ["wechat", "taptap"],
       links: {
         wechatName: "勇者与史莱姆",
-        wechatTip: "微信小游戏版本已完成备案，提审后开放；可先在 TapTap 关注本作",
+        wechatTip: "打开微信 → 搜索小游戏「勇者与史莱姆」或扫下方小程序码即可直接开玩",
         taptap: "https://www.taptap.cn/app/1103725",
         qrImage: "assets/minicode-slimes.png", // 官方小程序码（Paul 2026-11-29 提供）
       },
