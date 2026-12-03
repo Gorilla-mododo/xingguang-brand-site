@@ -87,6 +87,7 @@
         return `
           <article class="game-entry ${isFlagship ? "is-flagship" : ""}">
             <div class="game-visual" style="background: ${g.accent};">
+              ${g.poster ? `<img class="game-poster" src="${g.poster}" alt="${g.title} 封面" loading="lazy" />` : ""}
               <div class="game-visual-top">
                 <span class="visual-label tabular">${g.coverTag}</span>
                 <span class="visual-label tabular">${g.year}</span>
