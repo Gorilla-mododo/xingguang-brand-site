@@ -164,6 +164,7 @@
     filmsGrid.innerHTML = `
       <article class="featured-screening">
         <div class="screening-frame" style="background: ${featured.accent};" data-play-film="${featured.id}" role="button" tabindex="0" aria-label="播放 ${featured.title}">
+          ${featured.poster ? `<img class="screening-poster" src="${featured.poster}" alt="${featured.title} 海报" />` : ""}
           <div class="frame-top">
             <span class="visual-label">${featured.category}</span>
             <span class="visual-label tabular">${featured.year} · ${featured.duration}</span>
@@ -192,6 +193,7 @@
           .map(
             (f) => `
           <article class="film-row">
+            ${f.poster ? `<img class="film-thumb" src="${f.poster}" alt="${f.title} 海报" loading="lazy" />` : `<span class="film-thumb film-thumb-empty" aria-hidden="true"></span>`}
             <span class="film-row-year tabular">${f.year}</span>
             <div class="film-row-title">
               <h4>${f.title}</h4>

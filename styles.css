@@ -1673,3 +1673,24 @@ button.plat-link {
   height: 100%;
   object-fit: cover;
 }
+
+
+/* Film posters (Paul 2026-12-03): real poster art instead of gradient blocks */
+.screening-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-row {
+  grid-template-columns: 128px 110px 1.2fr 1.1fr auto;
+}
+.film-thumb {
+  width: 128px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-elevated);
+}
