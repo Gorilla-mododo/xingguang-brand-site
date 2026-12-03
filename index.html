@@ -6,493 +6,426 @@
   <title>猩光闪闪 刘骏</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/favicon-192.png" />
-  <meta name="description" content="刘骏（Paul Liu）个人品牌总站，动画编剧/导演、AIGC 创作者，从业20余年。无锡猩光闪闪信息科技有限公司旗下：猩光游戏、影视动画作品、剧本医生与IP顾问。" />
+  <meta name="description" content="刘骏（Paul Liu）个人品牌总站，动画编剧/导演、AIGC 创作者，2002 年入行从业 20 余年。无锡猩光闪闪信息科技有限公司旗下：猩光游戏、影视动画作品、剧本医生与 IP 顾问。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Custom Cursor -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+  <a class="skip-link" href="#mainContent">跳至正文内容</a>
 
-  <!-- Fixed 3D WebGL Background -->
+  <!-- Subtle Projector-Beam Starlight Atmosphere -->
   <canvas id="stageCanvas" aria-hidden="true"></canvas>
-  <div class="vignette-overlay" aria-hidden="true"></div>
-  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
 
-  <!-- Top Scroll Progress Bar -->
-  <div class="top-progress-track">
-    <div class="top-progress-bar" id="topProgressBar"></div>
+  <!-- Minimal Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="topProgressBar"></div>
   </div>
 
-  <!-- Floating Glass Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-left">
-      <a href="#chapter-1" class="brand">
-        <span class="brand-orb"></span>
-        <span class="brand-text">猩光闪闪<span class="brand-accent"> // PAUL LIU</span></span>
+  <!-- Restrained Editorial Header -->
+  <header class="site-header" id="navbar">
+    <div class="header-inner">
+      <a href="#hero" class="brand" aria-label="猩光闪闪首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-cn">猩光闪闪</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-en">Paul Liu</span>
       </a>
-      <div class="telemetry-pill">
-        <span class="pulse-dot"></span>
-        <span id="chapterStatus">01 / 品牌门面</span>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#games" data-section="games">猩光游戏</a>
+        <a href="#films" data-section="films">影视动画</a>
+        <a href="#consulting" data-section="consulting">剧本与 IP 咨询</a>
+        <a href="#credentials" data-section="credentials">履历与主体</a>
+        <a href="#contact" data-section="contact">联系合作</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="navInquiryBtn">发起合作</button>
       </div>
-    </div>
-
-    <nav class="nav-links" aria-label="主导航">
-      <a href="#chapter-2" data-chapter="1">猩光游戏</a>
-      <a href="#chapter-3" data-chapter="2">影视动画</a>
-      <a href="#chapter-4" data-chapter="3">剧本与IP咨询</a>
-      <a href="#chapter-5" data-chapter="4">履历与资质</a>
-      <a href="#chapter-6" data-chapter="5">合作联系</a>
-    </nav>
-
-    <div class="nav-right">
-      <button class="audio-btn" id="audioToggle" type="button" title="切换环境合成声场">
-        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="audio-label">声场</span>
-      </button>
-      <button class="cta-mini" id="navInquiryBtn" type="button">商务合作</button>
     </div>
   </header>
 
-  <!-- Right-side Vertical Scrollytelling Rail -->
-  <aside class="chapter-rail" aria-label="章节导航">
-    <div class="rail-track">
-      <div class="rail-fill" id="railFill"></div>
-    </div>
-    <ul class="rail-list" id="railList">
-      <li><button type="button" class="rail-item active" data-target="#chapter-1"><span class="rail-label">01 门面</span><span class="rail-dot"></span></button></li>
-      <li><button type="button" class="rail-item" data-target="#chapter-2"><span class="rail-label">02 猩光游戏</span><span class="rail-dot"></span></button></li>
-      <li><button type="button" class="rail-item" data-target="#chapter-3"><span class="rail-label">03 影视动画</span><span class="rail-dot"></span></button></li>
-      <li><button type="button" class="rail-item" data-target="#chapter-4"><span class="rail-label">04 剧本咨询</span><span class="rail-dot"></span></button></li>
-      <li><button type="button" class="rail-item" data-target="#chapter-5"><span class="rail-label">05 履历资质</span><span class="rail-dot"></span></button></li>
-      <li><button type="button" class="rail-item" data-target="#chapter-6"><span class="rail-label">06 一键联系</span><span class="rail-dot"></span></button></li>
-    </ul>
-  </aside>
-
-  <!-- Floating Quick Contact Dock (Bottom-Right Always Reachable) -->
-  <div class="quick-dock" aria-label="快捷联系栏">
-    <button type="button" class="dock-btn" id="dockEmailBtn" title="复制商务邮箱">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+  <!-- Floating Quick Contact Dock (Compact & Unobtrusive) -->
+  <aside class="quick-dock" aria-label="快捷联系">
+    <button type="button" class="dock-action" id="dockEmailBtn" aria-label="复制商务邮箱">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
       <span>邮箱</span>
     </button>
-    <button type="button" class="dock-btn dock-accent" id="dockInquiryBtn" title="发起合作询盘">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span>询盘</span>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" class="dock-action dock-action-accent" id="dockInquiryBtn">
+      <span>商务询盘</span>
     </button>
-  </div>
+  </aside>
 
-  <!-- Copy Toast Notification -->
+  <!-- Toast Feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Main Scrollytelling Narrative -->
-  <main id="scrollyMain">
+  <main id="mainContent">
 
     <!-- ====================================================================
-         CHAPTER 01: HERO — 1 分钟看懂他是谁、做过什么、能合作什么
+         1. HERO — 导演门面：60 秒看懂他是谁、做过什么、能合作什么
          ==================================================================== -->
-    <section class="chapter chapter-hero" id="chapter-1" data-chapter="0" data-name="01 / 品牌门面">
-      <div class="chapter-inner hero-layout">
-        <div class="eyebrow reveal">
-          <span class="eyebrow-tag">SINCE 2002 · 20+ YEARS IN STORYTELLING</span>
-          <span class="eyebrow-sep">·</span>
-          <span class="mono">无锡猩光闪闪信息科技有限公司</span>
-        </div>
-
-        <h1 class="hero-title reveal">
-          <span class="line">刘骏 <span class="title-en">Paul Liu</span></span>
-          <span class="line gradient-text">在游戏、影像与 AIGC 之间点亮猩光</span>
-        </h1>
-
-        <p class="hero-desc reveal" id="heroDesc">
-          动画编剧 / 导演、AIGC 创作者，2002 年入行从业 20 余年。一个品牌总站，统筹独立游戏厂牌「猩光游戏」、影视动画作品与专业剧本/IP 顾问业务，支持正规企业签约与开具增值税发票。
-        </p>
-
-        <!-- Three Core Business Pillars (Instant 1-Minute Clarity for Partners) -->
-        <div class="pillars-grid reveal">
-          <a href="#chapter-2" class="pillar-card spotlight-card">
-            <div class="pillar-top">
-              <span class="pillar-num mono">01 · GAME LABEL</span>
-              <span class="pillar-arrow">↗</span>
-            </div>
-            <h3>猩光游戏</h3>
-            <p>原创叙事与轻策略独立游戏，直达 Steam / TapTap / 微信小游戏，欢迎发行与联运合作。</p>
-          </a>
-
-          <a href="#chapter-3" class="pillar-card spotlight-card">
-            <div class="pillar-top">
-              <span class="pillar-num mono">02 · FILM & AIGC</span>
-              <span class="pillar-arrow">↗</span>
-            </div>
-            <h3>影视 / 动画作品</h3>
-            <p>20 年商业动画编导履历 × 前沿 AIGC 视听短片，点击即播高清预告与导演样片。</p>
-          </a>
-
-          <a href="#chapter-4" class="pillar-card spotlight-card">
-            <div class="pillar-top">
-              <span class="pillar-num mono">03 · CONSULTING</span>
-              <span class="pillar-arrow">↗</span>
-            </div>
-            <h3>编剧与 IP 咨询</h3>
-            <p>面向发行商、平台与研发团队提供剧本医生、IP 顾问、AI 可制作性评估与合规预审。</p>
-          </a>
-        </div>
-
-        <!-- Trust & Quick Actions Bar -->
-        <div class="hero-bottom-bar reveal">
-          <div class="trust-badges">
-            <span class="trust-chip"><i class="dot-green"></i> 2002 年入行 · 20+ 年经验</span>
-            <span class="trust-chip"><i class="dot-cyan"></i> 法人实体可对公签约</span>
-            <span class="trust-chip"><i class="dot-violet"></i> 可开具增值税发票</span>
-          </div>
-          <div class="hero-actions">
-            <button type="button" class="btn-primary magnetic" id="heroInquiryBtn">
-              <span>发起商务合作</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
-            <a href="#chapter-6" class="btn-ghost magnetic">一键直达联系方式</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="scroll-cue" id="scrollCue">
-        <span class="mono">SCROLL TO EXPLORE</span>
-        <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER 02: 猩光游戏 — 游戏作品集中展示与多平台导流
-         ==================================================================== -->
-    <section class="chapter chapter-wide" id="chapter-2" data-chapter="1" data-name="02 / 猩光游戏厂牌">
-      <div class="chapter-inner">
-        <div class="section-header-row reveal">
-          <div>
-            <div class="chapter-badge mono">CHAPTER 02 · XINGGUANG GAMES</div>
-            <h2 class="section-title">
-              独立游戏厂牌 <span class="gradient-text-cyan">「猩光游戏」</span>
-            </h2>
-            <p class="section-body">
-              把 20 年动画导演的叙事张力注入可玩机制。支持 Steam、TapTap 与微信小游戏全链路导流，同步开放全球发行、联运及定制合作。
-            </p>
-          </div>
-
-          <div class="filter-bar" id="gameFilters" role="tablist" aria-label="游戏平台筛选">
-            <button type="button" class="filter-pill active" data-filter="all">全部平台</button>
-            <button type="button" class="filter-pill" data-filter="steam">Steam</button>
-            <button type="button" class="filter-pill" data-filter="taptap">TapTap</button>
-            <button type="button" class="filter-pill" data-filter="wechat">微信小游戏</button>
-          </div>
-        </div>
-
-        <!-- Dynamic Game Cards Rendered from data.js -->
-        <div class="games-grid reveal" id="gamesGrid"></div>
-
-        <!-- Publisher CTA Banner -->
-        <div class="partner-strip glass-panel reveal">
-          <div class="partner-strip-text">
-            <span class="mono strip-tag">FOR PUBLISHERS & PLATFORMS</span>
-            <h4>发行商 / 平台方专属通道</h4>
-            <p>需要试玩包（Build）、商业计划书（Pitch Deck）或探讨定制/联运合作？直接发起对接，24 小时内响应。</p>
-          </div>
-          <button type="button" class="btn-primary magnetic" data-inquiry="游戏发行 / 联运合作">
-            <span>索取试玩包与 Pitch Deck</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER 03: 影视与动画作品 — 预告/片段内嵌播放展厅
-         ==================================================================== -->
-    <section class="chapter chapter-wide" id="chapter-3" data-chapter="2" data-name="03 / 影视与动画作品">
-      <div class="chapter-inner">
-        <div class="section-header-row reveal">
-          <div>
-            <div class="chapter-badge mono">CHAPTER 03 · FILM, ANIMATION & AIGC</div>
-            <h2 class="section-title">
-              影视、动画与 <span class="gradient-text-violet">AIGC 视听展厅</span>
-            </h2>
-            <p class="section-body">
-              从传统院线/番剧工业到新一代 AIGC 叙事影像。点击任意作品即可在站内打开影院级播放器观看预告与导演片段。
-            </p>
-          </div>
-          <button type="button" class="btn-ghost" data-inquiry="影视 / 动画 / AIGC 项目合作">
-            <span>预约完整作品集看片 ↗</span>
-          </button>
-        </div>
-
-        <!-- Dynamic Film Showcase Rendered from data.js -->
-        <div class="films-grid reveal" id="filmsGrid"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER 04: 编剧与 IP 咨询业务 — B2B 专业服务与询盘
-         ==================================================================== -->
-    <section class="chapter chapter-wide" id="chapter-4" data-chapter="3" data-name="04 / 剧本医生与IP顾问">
-      <div class="chapter-inner">
-        <div class="section-header-center reveal">
-          <div class="chapter-badge mono">CHAPTER 04 · SCRIPT DOCTOR & IP CONSULTING</div>
-          <h2 class="section-title">
-            专业编剧与 <span class="gradient-text">IP 顾问服务</span>
-          </h2>
-          <p class="section-body">
-            用 20 余年一线实战经验为你的内容项目排雷提效。从剧本诊断重构到原创 IP 世界观搭建，均可签正规企业合同并开具增值税发票。
+    <section class="section section-hero" id="hero" data-chapter="0">
+      <div class="container hero-grid">
+        <div class="hero-lead">
+          <h1 class="hero-display">
+            刘骏 <span class="display-latin">Paul Liu</span>
+          </h1>
+          <p class="hero-statement">
+            二十年动画编剧与导演，在独立游戏、影像与 AIGC 之间点亮猩光。
           </p>
+          <p class="hero-bio" id="heroDesc">
+            2002 年入行，深耕动画编剧与导演领域 20 余年。现以「无锡猩光闪闪信息科技有限公司」为运营主体，统筹独立游戏厂牌「猩光游戏」、影视/动画与 AIGC 视听创作，以及面向发行商与内容方的剧本医生 / IP 顾问服务。
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="heroInquiryBtn">
+              <span>发起商务合作</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="#contact" class="btn btn-secondary">查看全部联系方式</a>
+          </div>
+
+          <dl class="hero-credentials">
+            <div>
+              <dt>入行年份</dt>
+              <dd class="tabular">2002 年（从业 20+ 年）</dd>
+            </div>
+            <div>
+              <dt>运营主体</dt>
+              <dd>无锡猩光闪闪信息科技有限公司</dd>
+            </div>
+            <div>
+              <dt>商务资质</dt>
+              <dd>对公签约 · 可开具增值税发票</dd>
+            </div>
+          </dl>
         </div>
 
-        <!-- Dynamic Services Grid Rendered from data.js -->
-        <div class="services-grid reveal" id="servicesGrid"></div>
+        <!-- Architectural Business Directory (Replaces 3 Equal Cards) -->
+        <nav class="hero-directory" aria-label="三大核心业务导航">
+          <a href="#games" class="dir-row">
+            <div class="dir-head">
+              <h2>猩光游戏</h2>
+              <svg class="dir-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+            <p>原创叙事与轻策略独立游戏厂牌，直达 Steam、TapTap 与微信小游戏，开放全球发行与联运。</p>
+          </a>
 
-        <!-- 4-Step Collaboration Workflow -->
-        <div class="workflow-bar glass-panel reveal">
-          <div class="workflow-step">
-            <span class="step-num mono">01</span>
-            <h4>需求初聊与保密协议</h4>
-            <p>明确项目阶段与痛点，支持先签 NDA 再看剧本/设定资料。</p>
+          <a href="#films" class="dir-row">
+            <div class="dir-head">
+              <h2>影视与动画作品</h2>
+              <svg class="dir-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+            <p>商业动画编导代表作与 AIGC 先导片展厅，站内直接播放高清预告与导演剪辑片段。</p>
+          </a>
+
+          <a href="#consulting" class="dir-row">
+            <div class="dir-head">
+              <h2>编剧与 IP 咨询</h2>
+              <svg class="dir-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+            <p>面向发行商、平台与研发团队提供剧本医生、IP 世界观圣经搭建与 AIGC 导演监制。</p>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. 猩光游戏 — 非对称策展式游戏作品集 + 多平台导流
+         ==================================================================== -->
+    <section class="section section-bordered" id="games" data-chapter="1">
+      <div class="container">
+        <div class="section-header-split">
+          <div class="section-intro">
+            <h2 class="section-heading">猩光游戏</h2>
+            <p class="section-lead">
+              将二十年动画导演的叙事张力注入可玩机制。按平台筛选作品，直达商店页或即点即玩。
+            </p>
           </div>
-          <div class="workflow-step">
-            <span class="step-num mono">02</span>
-            <h4>评估报价与企业签约</h4>
-            <p>无锡猩光闪闪信息科技有限公司对公签约，清晰界定交付物与节点。</p>
+
+          <div class="filter-tabs" id="gameFilters" role="tablist" aria-label="按发行平台筛选游戏">
+            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">全部平台</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="steam">Steam</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="taptap">TapTap</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="wechat">微信小游戏</button>
           </div>
-          <div class="workflow-step">
-            <span class="step-num mono">03</span>
-            <h4>深度诊断与迭代交付</h4>
-            <p>输出书面诊断报告、精修示范与线上深度复盘会议。</p>
+        </div>
+
+        <div class="games-showcase" id="gamesGrid"></div>
+
+        <!-- Publisher & Platform Direct Strip -->
+        <div class="publisher-bar">
+          <div>
+            <h3>发行商与平台方专属通道</h3>
+            <p>如需试玩包（Build）、商业计划书（Pitch Deck）或探讨定制与联运合作，可直接发起对接。</p>
           </div>
-          <div class="workflow-step">
-            <span class="step-num mono">04</span>
-            <h4>对公结算与开票售后</h4>
-            <p>对公结算并开具增值税发票，并保留后续关键节点顾问通道。</p>
-          </div>
+          <button type="button" class="btn btn-secondary" data-inquiry="游戏发行 / 联运合作">
+            <span>索取试玩包与 Pitch Deck</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         CHAPTER 05: 20 年履历与企业主体背书（附带微互动背景光谱切换）
+         3. 影视、动画与 AIGC — 放映室结构 + 站内预告播放
          ==================================================================== -->
-    <section class="chapter chapter-wide" id="chapter-5" data-chapter="4" data-name="05 / 二十年履历与资质">
-      <div class="chapter-inner">
-        <div class="credentials-layout">
-          <!-- Left: 20-Year Timeline -->
-          <div class="timeline-col reveal">
-            <div class="chapter-badge mono">CHAPTER 05 · 2002 — 2026</div>
-            <h2 class="section-title">
-              二十余年深耕，<span class="gradient-text-cyan">始终在一线创作</span>
-            </h2>
-            <p class="section-body">
-              横跨传统动画工业、独立游戏开发与 AIGC 视听前沿，既懂导演分镜与剧本结构，也懂产品落地与商业闭环。
+    <section class="section section-bordered" id="films" data-chapter="2">
+      <div class="container">
+        <div class="section-header-split">
+          <div class="section-intro">
+            <h2 class="section-heading">影视、动画与 AIGC 放映室</h2>
+            <p class="section-lead">
+              从商业动画剧集到 AIGC 视听实验。点击任意片目即可在站内打开放映器观看预告或导演片段。
             </p>
-            <div class="timeline-list" id="timelineList"></div>
           </div>
-
-          <!-- Right: Company Entity & Interactive Atmosphere Card -->
-          <div class="entity-col reveal">
-            <div class="entity-card glass-panel spotlight-card">
-              <div class="entity-header">
-                <span class="mono entity-tag">VERIFIED ENTITY · 企业运营主体</span>
-                <span class="status-verified">● 正常存续 · 可开票</span>
-              </div>
-              <h3 class="entity-name">无锡猩光闪闪信息科技有限公司</h3>
-              <dl class="entity-specs">
-                <div>
-                  <dt>法定代表人</dt>
-                  <dd>刘骏（Paul Liu）</dd>
-                </div>
-                <div>
-                  <dt>从业资历</dt>
-                  <dd>2002 年入行（20+ 年动画编导经验）</dd>
-                </div>
-                <div>
-                  <dt>核心业务</dt>
-                  <dd>独立游戏研发发行 / 影视动画与 AIGC / 剧本与 IP 咨询</dd>
-                </div>
-                <div>
-                  <dt>税务与签约</dt>
-                  <dd>支持对公合同签约，可开具增值税发票</dd>
-                </div>
-                <div>
-                  <dt>合作地域</dt>
-                  <dd>立足无锡，面向全国及海外客户高效远程/驻场协作</dd>
-                </div>
-              </dl>
-
-              <div class="theme-switcher-mini">
-                <span class="mono">切换星光氛围主题：</span>
-                <div class="theme-pills" id="themePills">
-                  <button type="button" class="theme-pill active" data-theme="neon">猩光霓虹</button>
-                  <button type="button" class="theme-pill" data-theme="aurora">极光青</button>
-                  <button type="button" class="theme-pill" data-theme="solar">熔岩金</button>
-                  <button type="button" class="theme-pill" data-theme="ice">深空蓝</button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <button type="button" class="btn btn-ghost" data-inquiry="影视 / 动画 / AIGC 项目合作">
+            <span>预约完整作品集看片</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </button>
         </div>
+
+        <div class="screening-room" id="filmsGrid"></div>
       </div>
     </section>
 
     <!-- ====================================================================
-         CHAPTER 06: ALL CONTACTS & DIRECT INQUIRY — 一键可达
+         4. 编剧与 IP 咨询 — 双栏编辑账本结构 + 4 步合作流程
          ==================================================================== -->
-    <section class="chapter chapter-finale" id="chapter-6" data-chapter="5" data-name="06 / 一键合作联系">
-      <div class="chapter-inner">
-        <div class="contact-layout reveal">
-          <!-- Left: Direct One-Click Contacts -->
-          <div class="contact-info-col">
-            <div class="chapter-badge mono">CHAPTER 06 · DIRECT CONNECT</div>
-            <h2 class="section-title">
-              有好项目？<br />
-              <span class="gradient-text">所有联系方式一键可达</span>
-            </h2>
-            <p class="section-body">
-              无论是游戏发行联运、影视/AIGC 短片合作，还是剧本诊断与 IP 顾问咨询，欢迎直接联系刘骏本人。
+    <section class="section section-bordered" id="consulting" data-chapter="3">
+      <div class="container">
+        <div class="consulting-layout">
+          <div class="consulting-sticky">
+            <h2 class="section-heading">编剧与 IP 咨询</h2>
+            <p class="section-lead">
+              用二十余年一线编导与立项实战经验，为动画、影视、短剧与独立游戏团队解决剧本卡点、世界观架构与 AIGC 视听落地难题。
             </p>
-
-            <div class="contact-cards">
-              <div class="contact-item glass-panel spotlight-card">
-                <div class="contact-meta">
-                  <span class="mono contact-label">BUSINESS EMAIL · 商务邮箱</span>
-                  <strong class="mono contact-val" id="contactEmailText">15304767@qq.com</strong>
-                </div>
-                <div class="contact-btns">
-                  <a href="mailto:15304767@qq.com" class="btn-chip" id="mailLink">发信</a>
-                  <button type="button" class="btn-chip" id="copyEmailBtn">复制</button>
-                </div>
-              </div>
-
-              <div class="contact-item glass-panel spotlight-card">
-                <div class="contact-meta">
-                  <span class="mono contact-label">WECHAT · 微信直连</span>
-                  <strong class="mono contact-val" id="contactWechatText">mododo163</strong>
-                </div>
-                <div class="contact-btns">
-                  <button type="button" class="btn-chip" id="copyWechatBtn">复制微信号</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- External Portfolio Links -->
-            <div class="portfolio-links-block">
-              <span class="mono block-sublabel">作品集与官方外链矩阵</span>
-              <div class="portfolio-links-grid" id="portfolioLinksGrid"></div>
+            <div class="assurance-note">
+              <h3>签约与保密保障</h3>
+              <p>所有咨询业务均由<strong>无锡猩光闪闪信息科技有限公司</strong>正规对公签约，支持先签 NDA 保密协议再审阅剧本，并可开具增值税发票。</p>
             </div>
           </div>
 
-          <!-- Right: Structured Business Inquiry Form -->
-          <div class="inquiry-card glass-panel">
-            <div class="chapter-badge mono">FAST INQUIRY · 1 分钟发起询盘</div>
+          <div class="services-ledger" id="servicesGrid"></div>
+        </div>
+
+        <!-- True Sequence: 4-Step Collaboration Process -->
+        <ol class="process-strip" aria-label="标准合作流程">
+          <li>
+            <span class="process-step-num tabular">01</span>
+            <h3>初聊与 NDA 保密</h3>
+            <p>明确项目阶段与核心痛点，支持先行签署保密协议。</p>
+          </li>
+          <li>
+            <span class="process-step-num tabular">02</span>
+            <h3>评估报价与对公签约</h3>
+            <p>清晰界定交付物、修改轮次与时间节点，签订正式企业合同。</p>
+          </li>
+          <li>
+            <span class="process-step-num tabular">03</span>
+            <h3>深度诊断与精修交付</h3>
+            <p>输出结构化书面诊断报告、关键场次精修示范与线上复盘会。</p>
+          </li>
+          <li>
+            <span class="process-step-num tabular">04</span>
+            <h3>对公结算与开票</h3>
+            <p>按节点完成结算并开具增值税专用/普通发票，保留顾问通道。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. 二十年履历与企业主体 — 编年体时间轴 + 主体档案
+         ==================================================================== -->
+    <section class="section section-bordered" id="credentials" data-chapter="4">
+      <div class="container credentials-grid">
+        <div>
+          <h2 class="section-heading">二十年创作履历</h2>
+          <p class="section-lead">
+            自 2002 年入行以来始终在一线创作，横跨传统动画工业、独立游戏研发与 AIGC 视听工作流。
+          </p>
+          <div class="chronology-list" id="timelineList"></div>
+        </div>
+
+        <aside class="dossier-panel" aria-label="企业运营主体档案">
+          <div class="dossier-top">
+            <h3>无锡猩光闪闪信息科技有限公司</h3>
+            <span class="verified-tag">法人实体 · 可开票</span>
+          </div>
+          <dl class="dossier-specs">
+            <div>
+              <dt>法定代表人</dt>
+              <dd>刘骏（Paul Liu）</dd>
+            </div>
+            <div>
+              <dt>从业资历</dt>
+              <dd class="tabular">2002 年入行 · 20 余年动画编剧 / 导演经验</dd>
+            </div>
+            <div>
+              <dt>主营业务</dt>
+              <dd>独立游戏研发发行、影视动画与 AIGC 创作、剧本与 IP 咨询</dd>
+            </div>
+            <div>
+              <dt>签约与税务</dt>
+              <dd>支持对公合同签约，可开具增值税发票</dd>
+            </div>
+            <div>
+              <dt>协作方式</dt>
+              <dd>立足无锡，面向全国及海外合作方远程或驻场协作</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. 联系合作与商务询盘 — 所有联系方式一键可达
+         ==================================================================== -->
+    <section class="section section-bordered section-contact" id="contact" data-chapter="5">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-left">
+            <h2 class="section-heading">直接联系刘骏</h2>
+            <p class="section-lead">
+              无论是游戏发行联运、影视与 AIGC 项目合作，还是剧本医生与 IP 顾问询盘，以下方式均可直达本人。
+            </p>
+
+            <div class="contact-ledger">
+              <div class="contact-row">
+                <div>
+                  <span class="contact-k">商务邮箱</span>
+                  <strong class="contact-v tabular" id="contactEmailText">15304767@qq.com</strong>
+                </div>
+                <div class="contact-actions">
+                  <a href="mailto:15304767@qq.com" class="btn btn-ghost btn-xs" id="mailLink">发信</a>
+                  <button type="button" class="btn btn-secondary btn-xs" id="copyEmailBtn">复制</button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <span class="contact-k">微信直连</span>
+                  <strong class="contact-v tabular" id="contactWechatText">mododo163</strong>
+                </div>
+                <div class="contact-actions">
+                  <button type="button" class="btn btn-secondary btn-xs" id="copyWechatBtn">复制微信号</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="external-links-wrap">
+              <h3 class="sub-heading">作品集与官方主页</h3>
+              <div class="external-links-grid" id="portfolioLinksGrid"></div>
+            </div>
+          </div>
+
+          <!-- Structured Inquiry Composer -->
+          <div class="inquiry-panel">
             <h3>在线提交合作需求</h3>
-            <p class="inquiry-desc">提交后系统将自动整理为标准商务简报，支持一键复制发微信或直接唤起邮件发送。</p>
+            <p class="inquiry-hint">填写后将自动生成标准商务简报，支持一键复制发微信或直接唤起邮件发送。</p>
 
             <form id="mainInquiryForm" class="inquiry-form">
-              <div class="form-row">
+              <div class="field">
                 <label for="inqName">您的称呼 / 机构名称 *</label>
                 <input type="text" id="inqName" placeholder="例如：XX 发行 / 张经理" required />
               </div>
 
-              <div class="form-row">
+              <div class="field">
                 <label for="inqContact">您的联系方式（手机 / 微信 / 邮箱）*</label>
                 <input type="text" id="inqContact" placeholder="方便 24 小时内直接回复您" required />
               </div>
 
-              <div class="form-row">
+              <div class="field">
                 <label for="inqType">合作方向 *</label>
                 <select id="inqType" required>
                   <option value="游戏发行 / 联运合作">猩光游戏 — 发行 / 联运 / 试玩包索取</option>
-                  <option value="影视 / 动画 / AIGC 项目合作">影视 / 动画 / AIGC 短片与项目合作</option>
-                  <option value="剧本医生">剧本医生（剧本诊断 / 修改建议）</option>
-                  <option value="IP 顾问">IP 顾问（IP 孵化 / 改编开发）</option>
-                  <option value="AI 可制作性评估">AI 可制作性评估（AIGC 立项评估）</option>
-                  <option value="合规预审">合规预审（微短剧 / 影游）</option>
+                  <option value="影视 / 动画 / AIGC 项目合作">影视 / 动画 / AIGC 项目合作</option>
+                  <option value="剧本医生">剧本医生（剧本诊断 / 重构精修）</option>
+                  <option value="IP 顾问">IP 顾问（世界观搭建 / IP 全案）</option>
+                  <option value="AI 可制作性评估">AI 可制作性评估（剧本 → AIGC 落地）</option>
+                  <option value="合规预审">合规预审（备案 / 送审风险）</option>
                   <option value="月度顾问">月度顾问（长期陪跑）</option>
-                  <option value="AIGC 内容承制">AIGC 内容承制（微短剧 / 动画 / 影游）</option>
+                  <option value="AIGC 内容承制">AIGC 内容承制（微短剧 / 动画短片 / 互动影游）</option>
                   <option value="其他商务合作">其他商务合作</option>
                 </select>
               </div>
 
-              <div class="form-row">
+              <div class="field">
                 <label for="inqBrief">项目简介与期望时间</label>
-                <textarea id="inqBrief" rows="3" placeholder="简述您的项目类型、当前阶段、预算区间或需要解决的问题..."></textarea>
+                <textarea id="inqBrief" rows="3" placeholder="简述您的项目类型、当前阶段或需要解决的问题…"></textarea>
               </div>
 
-              <button type="submit" class="btn-primary full-width">生成商务询盘并发送</button>
+              <button type="submit" class="btn btn-primary full-width">生成商务简报并发送</button>
             </form>
 
             <div class="inquiry-result" id="inquiryResult" hidden>
-              <div class="success-icon">✓</div>
-              <h4>商务简报已生成</h4>
-              <p>您可以直接点击下方按钮发送邮件，或一键复制简报发送至微信。</p>
-              <pre class="brief-preview mono" id="briefPreview"></pre>
+              <h4>商务简报已就绪</h4>
+              <p>您可以一键复制发送至微信，或直接唤起本地邮件客户端发送。</p>
+              <pre class="brief-preview" id="briefPreview"></pre>
               <div class="result-actions">
-                <button type="button" class="btn-primary btn-sm" id="copyBriefBtn">一键复制发微信</button>
-                <a href="#" class="btn-ghost btn-sm" id="mailtoBriefBtn">唤起邮件客户端发送</a>
-                <button type="button" class="btn-ghost btn-sm" id="resetInquiryBtn">重新填写</button>
+                <button type="button" class="btn btn-primary btn-sm" id="copyBriefBtn">一键复制发微信</button>
+                <a href="#" class="btn btn-secondary btn-sm" id="mailtoBriefBtn">用邮件发送</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="resetInquiryBtn">重新填写</button>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <footer class="site-footer">
-        <div class="footer-left">
-          <strong>无锡猩光闪闪信息科技有限公司</strong> · 法人：刘骏（Paul Liu）· 可签约 / 可开具增值税发票
-        </div>
-        <div class="footer-right mono">
-          © 2002–2026 XINGGUANG STUDIO · ALL RIGHTS RESERVED
-        </div>
-      </footer>
+        <footer class="site-footer">
+          <div>
+            <strong>无锡猩光闪闪信息科技有限公司</strong> · 法人：刘骏（Paul Liu）· 可对公签约 / 可开具增值税发票
+          </div>
+          <div class="tabular">© 2002–2026 XINGGUANG STUDIO</div>
+        </footer>
+      </div>
     </section>
 
   </main>
 
-  <!-- ====================================================================
-       MODAL 1: Cinema Video Player Modal (影视/动画预告内嵌播放)
-       ==================================================================== -->
+  <!-- Cinema Video Modal (Protected Focus for Video Playback) -->
   <div class="modal-backdrop" id="videoModal" aria-hidden="true">
-    <div class="modal-card modal-video glass-panel" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-      <button type="button" class="modal-close" data-close="videoModal" aria-label="关闭播放器">✕</button>
-      <div class="video-modal-head">
+    <div class="modal-dialog modal-video" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <div class="modal-head">
         <div>
-          <span class="chapter-badge mono" id="videoModalCat">SHOWREEL</span>
           <h3 id="videoModalTitle">作品标题</h3>
+          <p class="modal-sub" id="videoModalCat"></p>
         </div>
-        <span class="mono video-meta-pill" id="videoModalMeta">2026 · 02:38</span>
+        <div class="modal-head-right">
+          <span class="tabular modal-meta" id="videoModalMeta">2026 · 02:38</span>
+          <button type="button" class="icon-close" data-close="videoModal" aria-label="关闭放映器">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
       </div>
 
-      <div class="video-stage" id="videoStage">
-        <!-- Injected dynamically: <video>, <iframe>, or procedural demo reel canvas -->
-      </div>
+      <div class="video-stage" id="videoStage"></div>
 
-      <div class="video-modal-foot">
+      <div class="modal-foot">
         <p id="videoModalDesc"></p>
-        <button type="button" class="btn-primary btn-sm" id="videoInquiryBtn">咨询同类影视/AIGC合作</button>
+        <button type="button" class="btn btn-primary btn-sm" id="videoInquiryBtn">咨询同类影视 / AIGC 合作</button>
       </div>
     </div>
   </div>
 
-  <!-- ====================================================================
-       MODAL 2: WeChat MiniGame Guide Modal (微信小游戏导流弹窗)
-       ==================================================================== -->
+  <!-- WeChat MiniGame Guide Modal -->
   <div class="modal-backdrop" id="wechatModal" aria-hidden="true">
-    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="wechatModalTitle">
-      <button type="button" class="modal-close" data-close="wechatModal" aria-label="关闭">✕</button>
-      <div class="chapter-badge mono">WECHAT MINIGAME · 微信小游戏</div>
-      <h3 id="wechatModalTitle">小机器人送外卖</h3>
-      <div class="qr-placeholder">
-        <div class="qr-frame">
-          <div class="qr-grid" aria-hidden="true"></div>
-          <span class="mono">小程序码占位位<br /><small>可替换为真实二维码图片</small></span>
-        </div>
+    <div class="modal-dialog modal-compact" role="dialog" aria-modal="true" aria-labelledby="wechatModalTitle">
+      <div class="modal-head">
+        <h3 id="wechatModalTitle">微信小游戏</h3>
+        <button type="button" class="icon-close" data-close="wechatModal" aria-label="关闭弹窗">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
-      <p class="modal-desc" id="wechatModalDesc"></p>
-      <p class="modal-desc" id="wechatModalTip"></p>
-      <button type="button" class="btn-primary full-width" id="copyWechatGameBtn">一键复制小游戏名称（去微信搜索）</button>
+      <div class="qr-box" id="wechatQrBox">
+        <span>小程序码占位位<br /><small>可替换为真实二维码图片</small></span>
+      </div>
+      <p class="modal-body-text" id="wechatModalTip"></p>
+      <button type="button" class="btn btn-primary full-width" id="copyWechatGameBtn">复制小游戏名称（去微信搜索）</button>
     </div>
   </div>
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    猩光闪闪 / 刘骏（Paul Liu）个人品牌总站
-   WebGL 18,000-Particle Scrollytelling Engine + Dynamic Data & Interactions
+   Restrained Warm Starlight WebGL Atmosphere + Editorial Data & Interactions
    ========================================================================== */
 
 (() => {
@@ -9,8 +9,16 @@
   const DATA = window.SITE_DATA;
   if (!DATA) return;
 
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   /* ------------------------------------------------------------------------
-     1. Toast Helper & Clipboard Copy
+     Consistent Inline SVG Icons (1.6px stroke)
+     ------------------------------------------------------------------------ */
+  const ICON_ARROW_UP_RIGHT = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
+  const ICON_PLAY = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>`;
+
+  /* ------------------------------------------------------------------------
+     1. Toast & Clipboard Utility
      ------------------------------------------------------------------------ */
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
@@ -39,11 +47,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Render Dynamic Business Data from data.js
+     2. Render Business Modules from data.js
      ------------------------------------------------------------------------ */
-  // 2.1 Render Games
+  // 2.1 Games Showcase (Asymmetric Flagship + Split Grid)
   const gamesGrid = document.getElementById("gamesGrid");
-  let activePlatformFilter = "all";
 
   function renderGames(filter = "all") {
     if (!gamesGrid) return;
@@ -53,52 +60,51 @@
         : DATA.games.filter((g) => g.platforms.includes(filter));
 
     gamesGrid.innerHTML = list
-      .map((g) => {
+      .map((g, idx) => {
+        const isFlagship = idx === 0 && list.length > 1;
         const platBtns = [];
         if (g.platforms.includes("steam") && g.links.steam) {
           platBtns.push(
-            `<a class="plat-btn plat-steam" href="${g.links.steam}" target="_blank" rel="noopener">Steam 商店 ↗</a>`
+            `<a class="plat-link" href="${g.links.steam}" target="_blank" rel="noopener">Steam 商店 ${ICON_ARROW_UP_RIGHT}</a>`
           );
         }
         if (g.platforms.includes("taptap") && g.links.taptap) {
           platBtns.push(
-            `<a class="plat-btn plat-taptap" href="${g.links.taptap}" target="_blank" rel="noopener">TapTap ↗</a>`
+            `<a class="plat-link" href="${g.links.taptap}" target="_blank" rel="noopener">TapTap ${ICON_ARROW_UP_RIGHT}</a>`
           );
         }
         if (g.platforms.includes("wechat")) {
           platBtns.push(
-            `<button type="button" class="plat-btn plat-wechat" data-wechat-game="${g.id}">微信小游戏</button>`
+            `<button type="button" class="plat-link" data-wechat-game="${g.id}">微信小游戏 ${ICON_ARROW_UP_RIGHT}</button>`
           );
         }
         if (g.trailerUrl) {
           platBtns.push(
-            `<button type="button" class="plat-btn plat-trailer" data-trailer-game="${g.id}">▶ 看预告片</button>`
+            `<button type="button" class="plat-link" data-trailer-game="${g.id}">预告片 ${ICON_PLAY}</button>`
           );
         }
 
         return `
-          <article class="game-card spotlight-card">
-            <div class="game-cover" style="background: ${g.accent};">
-              ${g.poster ? `<img class="cover-img" src="${g.poster}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
-              <div class="game-cover-top">
-                <span class="cover-tag">${g.coverTag}</span>
-                <span class="cover-tag">${g.year}</span>
+          <article class="game-entry ${isFlagship ? "is-flagship" : ""}">
+            <div class="game-visual" style="background: ${g.accent};">
+              <div class="game-visual-top">
+                <span class="visual-label tabular">${g.coverTag}</span>
+                <span class="visual-label tabular">${g.year}</span>
               </div>
-              <div class="game-cover-bottom">
-                <span class="game-status">${g.status}</span>
+              <div class="game-visual-bottom">
+                <span class="status-label">${g.status}</span>
               </div>
             </div>
-            <div class="game-body">
-              <div>
-                <div class="game-sub mono">${g.subtitle}</div>
+            <div class="game-content">
+              <div class="game-title-row">
                 <h3>${g.title}</h3>
-                <div class="game-genre">${g.genre}</div>
+                <span class="game-genre">${g.genre}</span>
               </div>
               <p class="game-pitch">${g.pitch}</p>
-              <div class="game-highlights">
-                ${g.highlights.map((h) => `<span class="mini-tag">${h}</span>`).join("")}
-              </div>
-              <div class="platform-actions">
+              <ul class="game-points">
+                ${g.highlights.map((h) => `<li>${h}</li>`).join("")}
+              </ul>
+              <div class="platform-links">
                 ${platBtns.join("")}
               </div>
               ${g.qrImage ? `<div class="game-qr-row"><img src="${g.qrImage}" alt="${g.qrLabel || "二维码"}" loading="lazy" /><span>${g.qrLabel || ""}</span></div>` : ""}
@@ -108,9 +114,6 @@
       })
       .join("");
 
-    bindSpotlightCards(gamesGrid);
-
-    // Bind WeChat MiniGame modal buttons
     gamesGrid.querySelectorAll("[data-wechat-game]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const game = DATA.games.find((x) => x.id === btn.dataset.wechatGame);
@@ -118,7 +121,6 @@
       });
     });
 
-    // Bind trailer buttons (opens the cinema modal with the embedded trailer)
     gamesGrid.querySelectorAll("[data-trailer-game]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const game = DATA.games.find((x) => x.id === btn.dataset.trailerGame);
@@ -141,84 +143,109 @@
 
   renderGames();
 
-  document.querySelectorAll("#gameFilters .filter-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      activePlatformFilter = pill.dataset.filter;
-      document
-        .querySelectorAll("#gameFilters .filter-pill")
-        .forEach((p) => p.classList.toggle("active", p === pill));
-      renderGames(activePlatformFilter);
+  document.querySelectorAll("#gameFilters .filter-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("#gameFilters .filter-tab").forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      renderGames(tab.dataset.filter);
     });
   });
 
-  // 2.2 Render Films & Animation
+  // 2.2 Films & Animation (Featured Screening + Ruled Filmography Ledger)
   const filmsGrid = document.getElementById("filmsGrid");
-  if (filmsGrid) {
-    filmsGrid.innerHTML = DATA.films
-      .map(
-        (f) => `
-        <article class="film-card spotlight-card ${f.featured ? "featured" : ""}">
-          <div class="film-thumb" style="background: ${f.accent};" data-play-film="${f.id}">
-            ${f.poster ? `<img class="cover-img" src="${f.poster}" alt="" loading="lazy" onerror="this.remove()" />` : ""}
-            <div class="film-thumb-top">
-              <span class="cover-tag">${f.category}</span>
-              <span class="cover-tag">${f.year} · ${f.duration}</span>
-            </div>
-            <button type="button" class="play-circle" aria-label="播放 ${f.title}">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </button>
-            <div class="film-thumb-bottom">
-              <span class="cover-tag">点击站内播放预告 / 片段</span>
-            </div>
+  if (filmsGrid && DATA.films.length) {
+    const featured = DATA.films.find((f) => f.featured) || DATA.films[0];
+    const others = DATA.films.filter((f) => f.id !== featured.id);
+
+    filmsGrid.innerHTML = `
+      <article class="featured-screening">
+        <div class="screening-frame" style="background: ${featured.accent};" data-play-film="${featured.id}" role="button" tabindex="0" aria-label="播放 ${featured.title}">
+          <div class="frame-top">
+            <span class="visual-label">${featured.category}</span>
+            <span class="visual-label tabular">${featured.year} · ${featured.duration}</span>
           </div>
-          <div class="film-info">
-            <span class="film-role mono">${f.role}</span>
-            <h3>${f.title}</h3>
-            <p>${f.summary}</p>
-            <div class="game-highlights">
-              ${f.tags.map((t) => `<span class="mini-tag">${t}</span>`).join("")}
-            </div>
-            <div class="film-actions">
-              <button type="button" class="btn-primary btn-sm" data-play-film="${f.id}">▶ 立即播放</button>
-              <button type="button" class="btn-ghost btn-sm" data-inquiry="影视 / 动画 / AIGC 项目合作">咨询此类合作</button>
-            </div>
+          <span class="play-trigger" aria-hidden="true">${ICON_PLAY}</span>
+          <div class="frame-bottom">
+            <span class="visual-label">站内放映 · 点击播放预告片</span>
           </div>
-        </article>
-      `
-      )
-      .join("");
+        </div>
+        <div class="screening-meta">
+          <span class="role-line">${featured.role}</span>
+          <h3>${featured.title}</h3>
+          <p>${featured.summary}</p>
+          <ul class="game-points">
+            ${featured.tags.map((t) => `<li>${t}</li>`).join("")}
+          </ul>
+          <div class="film-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-play-film="${featured.id}">立即放映</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-inquiry="影视 / 动画 / AIGC 项目合作">咨询同类合作</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="filmography-ledger">
+        ${others
+          .map(
+            (f) => `
+          <article class="film-row">
+            <span class="film-row-year tabular">${f.year}</span>
+            <div class="film-row-title">
+              <h4>${f.title}</h4>
+              <span>${f.role}</span>
+            </div>
+            <p class="film-row-summary">${f.summary}</p>
+            <div class="film-row-cta">
+              <span class="film-duration tabular">${f.duration}</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-play-film="${f.id}">
+                <span>播放片段</span>
+              </button>
+            </div>
+          </article>
+        `
+          )
+          .join("")}
+      </div>
+    `;
 
     filmsGrid.querySelectorAll("[data-play-film]").forEach((el) => {
-      el.addEventListener("click", (e) => {
+      const trigger = (e) => {
         e.stopPropagation();
         const film = DATA.films.find((x) => x.id === el.dataset.playFilm);
         if (film) openVideoModal(film);
-      });
+      };
+      el.addEventListener("click", trigger);
+      if (el.getAttribute("role") === "button") {
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            trigger(e);
+          }
+        });
+      }
     });
   }
 
-  // 2.3 Render Consulting Services
+  // 2.3 Consulting Services Ledger
   const servicesGrid = document.getElementById("servicesGrid");
   if (servicesGrid) {
     servicesGrid.innerHTML = DATA.services
       .map(
         (s) => `
-        <article class="service-card spotlight-card">
-          <div class="service-head">
-            <span class="service-code mono">${s.code}</span>
-            <span class="service-badge">${s.badge}</span>
+        <article class="service-row">
+          <div class="service-row-head">
+            <h3>${s.code ? `<span class="service-code tabular">${s.code} · </span>` : ""}${s.title}</h3>
+            <span class="service-cycle tabular">周期：${s.cycle}</span>
           </div>
-          <h3>${s.title}</h3>
           <p class="service-desc">${s.desc}</p>
-          <div class="service-meta-box">
-            <span>适用对象：</span>${s.suitableFor}
-          </div>
-          <ul class="deliver-list">
-            ${s.deliverables.map((d) => `<li>${d}</li>`).join("")}
-          </ul>
-          <div class="service-footer">
-            <span class="service-cycle mono">周期：${s.cycle}</span>
-            <button type="button" class="btn-primary btn-sm" data-inquiry="${s.inquiryType}">发起询盘</button>
+          ${s.suitableFor ? `<p class="service-suitable">适合：${s.suitableFor}</p>` : ""}
+          <div class="service-details">
+            <ul class="deliver-list">
+              ${s.deliverables.map((d) => `<li>${d}</li>`).join("")}
+            </ul>
+            <button type="button" class="btn btn-secondary btn-sm" data-inquiry="${s.inquiryType}">发起询盘</button>
           </div>
         </article>
       `
@@ -226,29 +253,34 @@
       .join("");
   }
 
-  // 2.4 Render 20-Year Milestones
+  // 2.4 Chronology
   const timelineList = document.getElementById("timelineList");
   if (timelineList) {
     timelineList.innerHTML = DATA.milestones
       .map(
         (m) => `
-        <div class="timeline-item">
-          <span class="timeline-period mono">${m.period}</span>
-          <h4>${m.title}</h4>
-          <p>${m.desc}</p>
-        </div>
+        <article class="chrono-row">
+          <span class="chrono-period tabular">${m.period}</span>
+          <div class="chrono-body">
+            <h4>${m.title}</h4>
+            <p>${m.desc}</p>
+          </div>
+        </article>
       `
       )
       .join("");
   }
 
-  // 2.5 Populate Contact Info & Portfolio Links
+  // 2.5 Contact & Portfolio Links
   const { phone, email, wechatId } = DATA.profile.contact;
-  const cleanPhone = (phone || "").replace(/[^0-9+]/g, "");
-  const phoneTextEl = document.getElementById("contactPhoneText");
-  if (phoneTextEl) phoneTextEl.textContent = phone;
-  const callLinkEl = document.getElementById("callPhoneLink");
-  if (callLinkEl) callLinkEl.href = `tel:${cleanPhone}`;
+  // Paul 2026-11-29 决定：网站不公开手机号（data.js 中 phone 为空）——有号码时才接线电话 UI
+  if (phone) {
+    const cleanPhone = phone.replace(/[^0-9+]/g, "");
+    const phoneTextEl = document.getElementById("contactPhoneText");
+    if (phoneTextEl) phoneTextEl.textContent = phone;
+    const callLinkEl = document.getElementById("callPhoneLink");
+    if (callLinkEl) callLinkEl.href = `tel:${cleanPhone}`;
+  }
   document.getElementById("contactEmailText").textContent = email;
   document.getElementById("mailLink").href = `mailto:${email}`;
   document.getElementById("contactWechatText").textContent = wechatId;
@@ -258,9 +290,9 @@
     portfolioLinksGrid.innerHTML = DATA.profile.portfolioLinks
       .map(
         (l) => `
-        <a class="ext-link-card" href="${l.url}" target="_blank" rel="noopener">
+        <a class="ext-link" href="${l.url}" target="_blank" rel="noopener">
           <span>${l.label}</span>
-          <span class="ext-badge">${l.badge} ↗</span>
+          ${ICON_ARROW_UP_RIGHT}
         </a>
       `
       )
@@ -268,7 +300,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Inquiry Flow & One-Click Contact Actions
+     3. Inquiry & One-Click Contact Actions
      ------------------------------------------------------------------------ */
   const inqTypeSelect = document.getElementById("inqType");
   const mainInquiryForm = document.getElementById("mainInquiryForm");
@@ -281,15 +313,13 @@
       const opt = Array.from(inqTypeSelect.options).find((o) => o.value === presetType);
       if (opt) inqTypeSelect.value = presetType;
     }
-    document.getElementById("chapter-6")?.scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => document.getElementById("inqName")?.focus(), 600);
+    document.getElementById("contact")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    setTimeout(() => document.getElementById("inqName")?.focus(), 450);
   }
 
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-inquiry]");
-    if (btn) {
-      jumpToInquiry(btn.dataset.inquiry);
-    }
+    if (btn) jumpToInquiry(btn.dataset.inquiry);
   });
 
   document.getElementById("navInquiryBtn")?.addEventListener("click", () => jumpToInquiry());
@@ -325,7 +355,7 @@
 
     mainInquiryForm.hidden = true;
     inquiryResult.hidden = false;
-    showToast("商务简报已生成，可一键复制或发送邮件");
+    showToast("商务简报已生成");
   });
 
   document.getElementById("copyBriefBtn")?.addEventListener("click", () => {
@@ -339,7 +369,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Cinema Video Player Modal (Supports MP4 / iframe / Live Demo Canvas)
+     4. Cinema Video Modal & WeChat Modal
      ------------------------------------------------------------------------ */
   const videoModal = document.getElementById("videoModal");
   const videoStage = document.getElementById("videoStage");
@@ -363,63 +393,53 @@
 
     function draw(now) {
       const t = (now - start) / 1000;
-      ctx.fillStyle = "#040712";
+      ctx.fillStyle = "#080706";
       ctx.fillRect(0, 0, c.width, c.height);
 
-      // Animated cinematic light rays
+      // Warm cinema projector beam
       const grad = ctx.createRadialGradient(
-        c.width * (0.5 + Math.sin(t * 0.6) * 0.16),
-        c.height * (0.5 + Math.cos(t * 0.45) * 0.1),
-        20,
+        c.width * (0.5 + Math.sin(t * 0.45) * 0.14),
+        c.height * (0.5 + Math.cos(t * 0.35) * 0.08),
+        16,
         c.width * 0.5,
         c.height * 0.5,
-        460
+        440
       );
-      grad.addColorStop(0, "rgba(0, 240, 255, 0.35)");
-      grad.addColorStop(0.45, "rgba(138, 63, 252, 0.22)");
-      grad.addColorStop(1, "rgba(4, 7, 18, 0)");
+      grad.addColorStop(0, "rgba(224, 90, 58, 0.32)");
+      grad.addColorStop(0.5, "rgba(216, 163, 93, 0.14)");
+      grad.addColorStop(1, "rgba(8, 7, 6, 0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, c.width, c.height);
 
-      // Moving starlight streaks
-      for (let i = 0; i < 48; i++) {
-        const x = ((i * 97 + t * (90 + (i % 5) * 35)) % (c.width + 120)) - 60;
-        const y = (i * 53) % c.height;
-        const w = 18 + (i % 4) * 14;
-        ctx.fillStyle = i % 2 === 0 ? "rgba(0,240,255,0.45)" : "rgba(255,42,133,0.35)";
-        ctx.fillRect(x, y, w, 1.5);
-      }
+      // Anamorphic letterbox
+      ctx.fillStyle = "#040403";
+      ctx.fillRect(0, 0, c.width, 52);
+      ctx.fillRect(0, c.height - 52, c.width, 52);
 
-      // Cinema letterbox bars
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, c.width, 54);
-      ctx.fillRect(0, c.height - 54, c.width, 54);
-
-      // Title & timecode overlay
-      ctx.fillStyle = "rgba(0, 240, 255, 0.85)";
-      ctx.font = "600 13px 'JetBrains Mono', monospace";
-      ctx.fillText(`XINGGUANG SHOWREEL PREVIEW  //  ${film.year}`, 36, 34);
+      // Timecode & title
+      ctx.fillStyle = "rgba(216, 163, 93, 0.85)";
+      ctx.font = "500 12px 'JetBrains Mono', monospace";
+      ctx.fillText(`XINGGUANG SCREENING ROOM  /  ${film.year}`, 36, 32);
 
       const sec = Math.floor(t % 60).toString().padStart(2, "0");
-      const ms = Math.floor((t * 24) % 24).toString().padStart(2, "0");
-      ctx.fillText(`TC 00:00:${sec}:${ms}  ·  24FPS`, c.width - 220, 34);
+      const frame = Math.floor((t * 24) % 24).toString().padStart(2, "0");
+      ctx.fillText(`TC 00:00:${sec}:${frame}  ·  24FPS`, c.width - 210, 32);
 
       ctx.textAlign = "center";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "800 32px 'Noto Sans SC', sans-serif";
-      ctx.fillText(film.title, c.width / 2, c.height / 2 - 12);
+      ctx.fillStyle = "#f4efe6";
+      ctx.font = "700 30px 'Noto Serif SC', Georgia, serif";
+      ctx.fillText(film.title, c.width / 2, c.height / 2 - 10);
 
-      ctx.fillStyle = "#9aa7c2";
-      ctx.font = "400 15px 'Noto Sans SC', sans-serif";
-      ctx.fillText("演示预览模式 · 在 data.js 填入真实 MP4 / B站嵌入链接即可播放正片预告", c.width / 2, c.height / 2 + 28);
+      ctx.fillStyle = "#bdb4a5";
+      ctx.font = "400 14px 'Noto Sans SC', sans-serif";
+      ctx.fillText("演示预览模式 · 在 data.js 中填入真实 MP4 或 B站嵌入链接即可播放正片", c.width / 2, c.height / 2 + 28);
       ctx.textAlign = "left";
 
-      // Progress bar
       const pct = (t % 15) / 15;
-      ctx.fillStyle = "rgba(255,255,255,0.16)";
-      ctx.fillRect(36, c.height - 28, c.width - 72, 4);
-      ctx.fillStyle = "#00f0ff";
-      ctx.fillRect(36, c.height - 28, (c.width - 72) * pct, 4);
+      ctx.fillStyle = "rgba(244, 236, 224, 0.15)";
+      ctx.fillRect(36, c.height - 26, c.width - 72, 3);
+      ctx.fillStyle = "#e05a3a";
+      ctx.fillRect(36, c.height - 26, (c.width - 72) * pct, 3);
 
       demoReelRaf = requestAnimationFrame(draw);
     }
@@ -461,23 +481,18 @@
     jumpToInquiry("影视 / 动画 / AIGC 项目合作");
   });
 
-  /* ------------------------------------------------------------------------
-     5. WeChat MiniGame Modal
-     ------------------------------------------------------------------------ */
   const wechatModal = document.getElementById("wechatModal");
   let currentWechatGameName = "";
 
   function openWechatModal(game) {
     currentWechatGameName = game.links.wechatName || game.title;
     document.getElementById("wechatModalTitle").textContent = currentWechatGameName;
-    const descEl = document.getElementById("wechatModalDesc");
-    if (descEl) descEl.textContent = game.pitch || "";
-    const frame = document.querySelector(".qr-frame");
-    if (frame) {
+    const qrBox = document.getElementById("wechatQrBox");
+    if (qrBox) {
       if (game.links.qrImage) {
-        frame.innerHTML = `<img src="${game.links.qrImage}" alt="小程序码" class="qr-real" />`;
+        qrBox.innerHTML = `<img src="${game.links.qrImage}" alt="小程序码" class="qr-real" />`;
       } else {
-        frame.innerHTML = `<div class="qr-grid" aria-hidden="true"></div><span class="mono">小程序码待补<br /><small>请在微信搜索小游戏名称体验</small></span>`;
+        qrBox.innerHTML = `<span>小程序码占位位<br /><small>请在微信搜索小游戏名称体验</small></span>`;
       }
     }
     document.getElementById("wechatModalTip").textContent =
@@ -495,11 +510,7 @@
     if (!el) return;
     el.classList.remove("open");
     el.setAttribute("aria-hidden", "true");
-    if (id === "videoModal") {
-      stopDemoReel();
-      const stage = document.getElementById("videoStage");
-      if (stage) stage.innerHTML = ""; // 关闭时清空播放器，停止视频/音频
-    }
+    if (id === "videoModal") stopDemoReel();
   }
 
   document.querySelectorAll("[data-close]").forEach((btn) => {
@@ -512,97 +523,78 @@
     });
   });
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeModal("videoModal");
+      closeModal("wechatModal");
+    }
+  });
+
   /* ------------------------------------------------------------------------
-     6. WebGL 18,000-Particle 6-Chapter Morphing Engine
+     5. Navigation Highlight & Scroll Progress
      ------------------------------------------------------------------------ */
-  const THEMES = {
-    neon: {
-      c1: [0.0, 0.94, 1.0],
-      c2: [0.54, 0.25, 0.99],
-      c3: [1.0, 0.16, 0.52],
-      css1: "#00f0ff",
-      css2: "#8a3ffc",
-      css3: "#ff2a85",
-    },
-    aurora: {
-      c1: [0.0, 1.0, 0.68],
-      c2: [0.08, 0.72, 1.0],
-      c3: [0.64, 0.35, 1.0],
-      css1: "#00ffad",
-      css2: "#14b8ff",
-      css3: "#a359ff",
-    },
-    solar: {
-      c1: [1.0, 0.78, 0.18],
-      c2: [1.0, 0.34, 0.12],
-      c3: [0.96, 0.14, 0.45],
-      css1: "#ffc72e",
-      css2: "#ff571f",
-      css3: "#f52473",
-    },
-    ice: {
-      c1: [0.76, 0.95, 1.0],
-      c2: [0.22, 0.62, 1.0],
-      c3: [0.35, 0.28, 0.98],
-      css1: "#c2f2ff",
-      css2: "#389eff",
-      css3: "#5947fa",
-    },
-  };
+  const topProgressBar = document.getElementById("topProgressBar");
+  const navbar = document.getElementById("navbar");
+  const navLinks = Array.from(document.querySelectorAll(".main-nav a"));
+  const sections = Array.from(document.querySelectorAll("main > section"));
 
   const state = {
     scrollRaw: 0,
     scrollSmooth: 0,
-    scrollVelocity: 0,
     mouseX: 0,
     mouseY: 0,
     mouseSmoothX: 0,
     mouseSmoothY: 0,
-    colorA: [...THEMES.neon.c1],
-    colorB: [...THEMES.neon.c2],
-    colorC: [...THEMES.neon.c3],
-    targetA: [...THEMES.neon.c1],
-    targetB: [...THEMES.neon.c2],
-    targetC: [...THEMES.neon.c3],
     time: 0,
   };
 
-  document.querySelectorAll("#themePills .theme-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const t = THEMES[pill.dataset.theme];
-      if (!t) return;
-      state.targetA = [...t.c1];
-      state.targetB = [...t.c2];
-      state.targetC = [...t.c3];
-      document.documentElement.style.setProperty("--accent-1", t.css1);
-      document.documentElement.style.setProperty("--accent-2", t.css2);
-      document.documentElement.style.setProperty("--accent-3", t.css3);
-      document
-        .querySelectorAll("#themePills .theme-pill")
-        .forEach((p) => p.classList.toggle("active", p === pill));
-    });
+  function onScroll() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    state.scrollRaw = ratio * 5.0;
+    if (topProgressBar) topProgressBar.style.width = `${(ratio * 100).toFixed(2)}%`;
+    navbar?.classList.toggle("scrolled", window.scrollY > 36);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach((a) => a.classList.toggle("active", a.dataset.section === id));
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+  sections.forEach((s) => navObserver.observe(s));
+
+  window.addEventListener("pointermove", (e) => {
+    state.mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+    state.mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
   });
 
+  /* ------------------------------------------------------------------------
+     6. Authored Motion Signature: Subtle Warm Starlight WebGL Field
+     ------------------------------------------------------------------------ */
   const canvas = document.getElementById("stageCanvas");
-  const gl = canvas.getContext("webgl", {
-    antialias: true,
-    alpha: true,
-    powerPreference: "high-performance",
-  });
+  const gl = !prefersReducedMotion
+    ? canvas.getContext("webgl", { antialias: true, alpha: true, powerPreference: "high-performance" })
+    : null;
 
-  const PARTICLE_COUNT = 18000;
+  const PARTICLE_COUNT = 10000;
+  let webglReady = false;
+  let uniforms = {};
 
-  function buildGeometry(count) {
+  function buildStarlightGeometry(count) {
     const pos0 = new Float32Array(count * 3);
     const pos1 = new Float32Array(count * 3);
     const pos2 = new Float32Array(count * 3);
-    const pos3 = new Float32Array(count * 3);
-    const pos4 = new Float32Array(count * 3);
-    const pos5 = new Float32Array(count * 3);
     const seed = new Float32Array(count * 3);
-
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-    const gridSide = Math.ceil(Math.sqrt(count));
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
@@ -610,91 +602,45 @@
       const r1 = Math.random();
       const r2 = Math.random();
       const r3 = Math.random();
-
       seed[i3] = r1;
       seed[i3 + 1] = r2;
-      seed[i3 + 2] = 0.45 + Math.pow(r3, 2.2) * 1.45;
+      seed[i3 + 2] = 0.4 + Math.pow(r3, 2.4) * 1.25;
 
-      // 0: Starlight Core + Rings (Hero)
-      if (i < count * 0.72) {
-        const y = 1 - (i / (count * 0.72)) * 2;
-        const radY = Math.sqrt(Math.max(0, 1 - y * y));
-        const theta = goldenAngle * i;
-        const rad = 1.65 + (r1 - 0.5) * 0.14;
-        pos0[i3] = Math.cos(theta) * radY * rad;
-        pos0[i3 + 1] = y * rad;
-        pos0[i3 + 2] = Math.sin(theta) * radY * rad;
-      } else {
-        const ringIdx = i % 2;
-        const angle = r1 * Math.PI * 2;
-        const ringR = ringIdx === 0 ? 2.45 + (r2 - 0.5) * 0.25 : 3.05 + (r2 - 0.5) * 0.35;
-        const tilt = ringIdx === 0 ? 0.45 : -0.65;
-        const rx = Math.cos(angle) * ringR;
-        const rz = Math.sin(angle) * ringR;
-        pos0[i3] = rx;
-        pos0[i3 + 1] = rz * Math.sin(tilt) + (r3 - 0.5) * 0.12;
-        pos0[i3 + 2] = rz * Math.cos(tilt);
-      }
+      // 0: Orbital Starlight Sphere (Hero)
+      const y = 1 - t * 2;
+      const radY = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = goldenAngle * i;
+      const rad = 2.1 + (r1 - 0.5) * 0.55;
+      pos0[i3] = Math.cos(theta) * radY * rad + 1.4;
+      pos0[i3 + 1] = y * rad;
+      pos0[i3 + 2] = Math.sin(theta) * radY * rad;
 
-      // 1: Game Engine Matrix Wave (Xingguang Games)
-      const gx = (i % gridSide) / gridSide - 0.5;
-      const gz = Math.floor(i / gridSide) / gridSide - 0.5;
-      const wx = gx * 7.8;
-      const wz = gz * 7.8;
-      const dist = Math.sqrt(wx * wx + wz * wz);
-      pos1[i3] = wx;
-      pos1[i3 + 1] = Math.sin(dist * 1.6) * 0.65 + Math.cos(wx * 0.85) * Math.sin(wz * 0.85) * 0.42 - 0.3;
-      pos1[i3 + 2] = wz;
+      // 1: Drifting Cinema Projector Dust Ribbon (Mid-page)
+      const ribbonAngle = t * Math.PI * 4.0;
+      const spread = (r1 - 0.5) * 3.8;
+      pos1[i3] = (t - 0.5) * 9.5;
+      pos1[i3 + 1] = Math.sin(ribbonAngle) * 1.4 + (r2 - 0.5) * 1.8;
+      pos1[i3 + 2] = Math.cos(ribbonAngle) * 1.6 + spread * 0.5;
 
-      // 2: Cinema Warp Tunnel (Film & Animation)
-      const tAng = r1 * Math.PI * 2;
-      const tZ = (t - 0.5) * 14.0;
-      const tR = 1.55 + Math.pow(r2, 1.5) * 2.25;
-      pos2[i3] = Math.cos(tAng) * tR;
-      pos2[i3 + 1] = Math.sin(tAng) * tR;
-      pos2[i3 + 2] = tZ;
-
-      // 3: Story Torus Knot (Consulting)
-      const u = t * Math.PI * 2 * 3.0;
-      const knotR = 1.65 + 0.65 * Math.cos((5.0 * u) / 3.0);
-      const phi = r1 * Math.PI * 2;
-      const tubeR = Math.sqrt(r2) * 0.24;
-      pos3[i3] = knotR * Math.cos(u) + Math.cos(phi) * tubeR;
-      pos3[i3 + 1] = 0.95 * Math.sin((5.0 * u) / 3.0) + Math.sin(phi) * tubeR;
-      pos3[i3 + 2] = knotR * Math.sin(u) + (r3 - 0.5) * 0.24;
-
-      // 4: 20-Year Spiral Galaxy (Credentials)
-      const arms = 4;
-      const radius = Math.pow(r1, 0.72) * 4.4;
-      const spin = radius * 1.6 + ((i % arms) / arms) * Math.PI * 2;
-      const spread = (r2 - 0.5) * (0.28 + radius * 0.16);
-      pos4[i3] = Math.cos(spin) * radius + spread;
-      pos4[i3 + 1] = (r3 - 0.5) * (0.5 / (0.35 + radius * 0.45));
-      pos4[i3 + 2] = Math.sin(spin) * radius + spread;
-
-      // 5: Starlight Halo (Contact Finale)
-      const hAng = t * Math.PI * 2 * 7.0 + r1 * 0.4;
-      const majorR = 2.45;
-      const minorR = 0.42 + r2 * 0.52;
+      // 2: Quiet Horizon Halo (Bottom)
+      const hAng = t * Math.PI * 2 * 5.0 + r1 * 0.3;
+      const majorR = 2.8;
+      const minorR = 0.45 + r2 * 0.6;
       const vAng = r3 * Math.PI * 2;
-      pos5[i3] = (majorR + minorR * Math.cos(vAng)) * Math.cos(hAng);
-      pos5[i3 + 1] = (majorR + minorR * Math.cos(vAng)) * Math.sin(hAng);
-      pos5[i3 + 2] = minorR * Math.sin(vAng) * 1.35;
+      pos2[i3] = (majorR + minorR * Math.cos(vAng)) * Math.cos(hAng);
+      pos2[i3 + 1] = (majorR + minorR * Math.cos(vAng)) * Math.sin(hAng) * 0.65;
+      pos2[i3 + 2] = minorR * Math.sin(vAng) * 1.2;
     }
 
-    return { pos0, pos1, pos2, pos3, pos4, pos5, seed };
+    return { pos0, pos1, pos2, seed };
   }
-
-  let webglReady = false;
-  let uniforms = {};
 
   if (gl) {
     const vsSrc = `
       precision highp float;
-      attribute vec3 aPos0, aPos1, aPos2, aPos3, aPos4, aPos5, aSeed;
-      uniform float uTime, uScroll, uVelocity;
+      attribute vec3 aPos0, aPos1, aPos2, aSeed;
+      uniform float uTime, uScroll;
       uniform vec2 uMouse, uResolution;
-      uniform vec3 uColorA, uColorB, uColorC;
       varying vec3 vColor;
       varying float vAlpha;
 
@@ -704,46 +650,38 @@
       }
 
       void main() {
-        float seg = clamp(uScroll, 0.0, 4.9999);
-        float f = smoothstep(0.0, 1.0, fract(seg));
-        vec3 basePos;
-        if (seg < 1.0) basePos = mix(aPos0, aPos1, f);
-        else if (seg < 2.0) basePos = mix(aPos1, aPos2, f);
-        else if (seg < 3.0) basePos = mix(aPos2, aPos3, f);
-        else if (seg < 4.0) basePos = mix(aPos3, aPos4, f);
-        else basePos = mix(aPos4, aPos5, f);
+        float p = clamp(uScroll / 5.0, 0.0, 1.0);
+        vec3 basePos = p < 0.5
+          ? mix(aPos0, aPos1, smoothstep(0.0, 0.5, p))
+          : mix(aPos1, aPos2, smoothstep(0.5, 1.0, p));
 
-        float phase = uTime * 0.8 + aSeed.x * 6.2831;
-        vec3 flow = vec3(
-          sin(basePos.y * 1.35 + phase) * 0.12,
-          cos(basePos.x * 1.25 + phase * 0.85) * 0.12,
-          sin(basePos.z * 1.15 + phase * 1.1) * 0.12
+        float phase = uTime * 0.45 + aSeed.x * 6.2831;
+        basePos += vec3(
+          sin(basePos.y * 0.9 + phase) * 0.14,
+          cos(basePos.x * 0.85 + phase * 0.8) * 0.14,
+          sin(basePos.z * 0.8 + phase) * 0.12
         );
 
-        float tunnelFactor = 1.0 - smoothstep(0.0, 0.9, abs(uScroll - 2.0));
-        basePos.z += tunnelFactor * mod(uTime * 3.4 + aSeed.y * 14.0, 14.0) * 0.42 - tunnelFactor * 2.8;
-        basePos.z += uVelocity * 1.4 * (aSeed.x - 0.5);
+        basePos.xz *= rot(uTime * 0.06 + uScroll * 0.28 + uMouse.x * 0.18);
+        basePos.yz *= rot(uMouse.y * 0.12);
 
-        vec3 pos = basePos + flow;
-        pos.xz *= rot(uTime * 0.14 + uScroll * 0.5 + uMouse.x * 0.45);
-        pos.yz *= rot(sin(uTime * 0.1) * 0.12 + uMouse.y * 0.3);
-
-        float camDist = 6.3 - tunnelFactor * 1.1;
-        float z = pos.z - camDist;
+        float z = basePos.z - 6.8;
         float aspect = uResolution.x / max(uResolution.y, 1.0);
-        vec2 proj = vec2(pos.x * 1.65 / aspect, pos.y * 1.65) / max(-z, 0.25);
+        vec2 proj = vec2(basePos.x * 1.6 / aspect, basePos.y * 1.6) / max(-z, 0.4);
         gl_Position = vec4(proj, clamp((-z - 0.2) / 24.0, 0.0, 1.0) * 2.0 - 1.0, 1.0);
 
-        float depthScale = clamp(7.2 / max(-z, 0.8), 0.35, 3.0);
-        gl_PointSize = aSeed.z * depthScale * 3.2 * (uResolution.y / 900.0);
+        float depthScale = clamp(6.4 / max(-z, 1.0), 0.3, 2.2);
+        gl_PointSize = aSeed.z * depthScale * 2.4 * (uResolution.y / 900.0);
 
-        float m1 = clamp((pos.x + 2.8) / 5.6 + sin(uTime * 0.45 + aSeed.x * 4.0) * 0.15, 0.0, 1.0);
-        float m2 = clamp((pos.y + 2.4) / 4.8 + aSeed.y * 0.25, 0.0, 1.0);
-        vec3 col = mix(uColorA, uColorB, m1);
-        col = mix(col, uColorC, smoothstep(0.35, 0.95, m2) * 0.72);
+        // Warm starlight palette: ivory, tungsten gold, crimson-amber
+        vec3 ivory = vec3(0.96, 0.93, 0.88);
+        vec3 gold = vec3(0.85, 0.64, 0.36);
+        vec3 ember = vec3(0.88, 0.35, 0.23);
+        vec3 col = mix(gold, ivory, aSeed.x);
+        col = mix(col, ember, smoothstep(0.55, 0.95, aSeed.y) * 0.8);
 
-        vColor = col * (0.76 + 0.28 * sin(uTime * 2.2 + aSeed.x * 16.0));
-        vAlpha = smoothstep(14.0, 2.0, -z) * (0.36 + 0.46 * aSeed.y);
+        vColor = col;
+        vAlpha = smoothstep(14.0, 2.5, -z) * (0.14 + 0.24 * aSeed.y);
       }
     `;
 
@@ -755,9 +693,8 @@
         vec2 cxy = 2.0 * gl_PointCoord - 1.0;
         float r2 = dot(cxy, cxy);
         if (r2 > 1.0) discard;
-        float glow = exp(-r2 * 3.5);
-        float core = exp(-r2 * 14.0);
-        gl_FragColor = vec4(vColor * glow + vec3(1.0) * core * 0.5, glow * vAlpha);
+        float glow = exp(-r2 * 4.2);
+        gl_FragColor = vec4(vColor * glow, glow * vAlpha);
       }
     `;
 
@@ -779,9 +716,9 @@
 
       if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
         gl.useProgram(prog);
-        const geo = buildGeometry(PARTICLE_COUNT);
-        ["aPos0", "aPos1", "aPos2", "aPos3", "aPos4", "aPos5", "aSeed"].forEach((name, idx) => {
-          const data = [geo.pos0, geo.pos1, geo.pos2, geo.pos3, geo.pos4, geo.pos5, geo.seed][idx];
+        const geo = buildStarlightGeometry(PARTICLE_COUNT);
+        ["aPos0", "aPos1", "aPos2", "aSeed"].forEach((name, idx) => {
+          const data = [geo.pos0, geo.pos1, geo.pos2, geo.seed][idx];
           const loc = gl.getAttribLocation(prog, name);
           if (loc < 0) return;
           const buf = gl.createBuffer();
@@ -794,12 +731,8 @@
         uniforms = {
           uTime: gl.getUniformLocation(prog, "uTime"),
           uScroll: gl.getUniformLocation(prog, "uScroll"),
-          uVelocity: gl.getUniformLocation(prog, "uVelocity"),
           uMouse: gl.getUniformLocation(prog, "uMouse"),
           uResolution: gl.getUniformLocation(prog, "uResolution"),
-          uColorA: gl.getUniformLocation(prog, "uColorA"),
-          uColorB: gl.getUniformLocation(prog, "uColorB"),
-          uColorC: gl.getUniformLocation(prog, "uColorC"),
         };
 
         gl.enable(gl.BLEND);
@@ -819,212 +752,29 @@
   resize();
   window.addEventListener("resize", resize);
 
-  /* ------------------------------------------------------------------------
-     7. Ambient Web Audio Synth (Optional Toggle)
-     ------------------------------------------------------------------------ */
-  let audioCtx = null;
-  let masterGain = null;
-  let filterNode = null;
-  let osc2 = null;
-  let audioEnabled = false;
-  const audioBtn = document.getElementById("audioToggle");
+  if (webglReady) {
+    let last = performance.now();
+    const lerp = (a, b, t) => a + (b - a) * t;
 
-  audioBtn?.addEventListener("click", () => {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AC();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0;
+    function tick(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      state.time += dt;
+      state.scrollSmooth = lerp(state.scrollSmooth, state.scrollRaw, 0.06);
+      state.mouseSmoothX = lerp(state.mouseSmoothX, state.mouseX, 0.06);
+      state.mouseSmoothY = lerp(state.mouseSmoothY, state.mouseY, 0.06);
 
-      filterNode = audioCtx.createBiquadFilter();
-      filterNode.type = "lowpass";
-      filterNode.frequency.value = 320;
-      filterNode.Q.value = 2.0;
-
-      const osc1 = audioCtx.createOscillator();
-      osc1.type = "sine";
-      osc1.frequency.value = 55;
-
-      osc2 = audioCtx.createOscillator();
-      osc2.type = "triangle";
-      osc2.frequency.value = 110.2;
-
-      osc1.connect(filterNode);
-      osc2.connect(filterNode);
-      filterNode.connect(masterGain);
-      masterGain.connect(audioCtx.destination);
-      osc1.start();
-      osc2.start();
-    }
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    audioEnabled = !audioEnabled;
-    masterGain.gain.linearRampToValueAtTime(audioEnabled ? 0.055 : 0.0, audioCtx.currentTime + 0.45);
-    audioBtn.classList.toggle("active", audioEnabled);
-  });
-
-  /* ------------------------------------------------------------------------
-     8. Scroll Tracking, Reveals, Spotlight & Custom Cursor
-     ------------------------------------------------------------------------ */
-  const chapters = Array.from(document.querySelectorAll(".chapter"));
-  const railItems = Array.from(document.querySelectorAll(".rail-item"));
-  const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
-  const topProgressBar = document.getElementById("topProgressBar");
-  const railFill = document.getElementById("railFill");
-  const navbar = document.getElementById("navbar");
-  const chapterStatus = document.getElementById("chapterStatus");
-  const scrollCue = document.getElementById("scrollCue");
-
-  function onScroll() {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    state.scrollRaw = ratio * 5.0;
-
-    const pct = (ratio * 100).toFixed(2) + "%";
-    topProgressBar.style.width = pct;
-    railFill.style.height = pct;
-    navbar.classList.toggle("scrolled", window.scrollY > 40);
-    if (scrollCue) scrollCue.style.opacity = window.scrollY > 80 ? "0" : "1";
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  const chapterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const idx = Number(entry.target.dataset.chapter || 0);
-          if (chapterStatus) chapterStatus.textContent = entry.target.dataset.name || "";
-          railItems.forEach((btn, i) => btn.classList.toggle("active", i === idx));
-          navLinks.forEach((a) => a.classList.toggle("active", Number(a.dataset.chapter) === idx));
-        }
-      });
-    },
-    { threshold: 0.35 }
-  );
-  chapters.forEach((c) => chapterObserver.observe(c));
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("is-visible");
-      });
-    },
-    { threshold: 0.1 }
-  );
-  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-  railItems.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelector(btn.dataset.target)?.scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
-  function bindSpotlightCards(root = document) {
-    root.querySelectorAll(".spotlight-card").forEach((card) => {
-      if (card.dataset.spotBound) return;
-      card.dataset.spotBound = "1";
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      });
-    });
-  }
-  bindSpotlightCards();
-
-  document.querySelectorAll(".magnetic").forEach((btn) => {
-    btn.addEventListener("pointermove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
-      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
-      btn.style.transform = `translate(${dx}px, ${dy}px)`;
-    });
-    btn.addEventListener("pointerleave", () => {
-      btn.style.transform = "translate(0px, 0px)";
-    });
-  });
-
-  const cursorDot = document.getElementById("cursorDot");
-  const cursorRing = document.getElementById("cursorRing");
-  let ringX = window.innerWidth / 2;
-  let ringY = window.innerHeight / 2;
-  let dotX = ringX;
-  let dotY = ringY;
-
-  window.addEventListener("pointermove", (e) => {
-    state.mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-    state.mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-    dotX = e.clientX;
-    dotY = e.clientY;
-    if (cursorDot) {
-      cursorDot.style.opacity = "1";
-      cursorDot.style.left = dotX + "px";
-      cursorDot.style.top = dotY + "px";
-    }
-    if (cursorRing) cursorRing.style.opacity = "1";
-  });
-
-  document.addEventListener("mouseover", (e) => {
-    const interactive = e.target.closest("a, button, input, select, textarea, .film-thumb, .spotlight-card");
-    document.body.classList.toggle("cursor-hover", Boolean(interactive));
-  });
-
-  /* ------------------------------------------------------------------------
-     9. Main Render Loop
-     ------------------------------------------------------------------------ */
-  let lastFrame = performance.now();
-  const lerp = (a, b, t) => a + (b - a) * t;
-
-  function animate(now) {
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
-    lastFrame = now;
-
-    const prev = state.scrollSmooth;
-    state.scrollSmooth = lerp(state.scrollSmooth, state.scrollRaw, 0.075);
-    const vel = (state.scrollSmooth - prev) / Math.max(dt, 0.001);
-    state.scrollVelocity = lerp(state.scrollVelocity, Math.max(-4, Math.min(4, vel)), 0.12);
-
-    state.mouseSmoothX = lerp(state.mouseSmoothX, state.mouseX, 0.08);
-    state.mouseSmoothY = lerp(state.mouseSmoothY, state.mouseY, 0.08);
-
-    for (let i = 0; i < 3; i++) {
-      state.colorA[i] = lerp(state.colorA[i], state.targetA[i], 0.06);
-      state.colorB[i] = lerp(state.colorB[i], state.targetB[i], 0.06);
-      state.colorC[i] = lerp(state.colorC[i], state.targetC[i], 0.06);
-    }
-
-    ringX = lerp(ringX, dotX, 0.18);
-    ringY = lerp(ringY, dotY, 0.18);
-    if (cursorRing) {
-      cursorRing.style.left = ringX + "px";
-      cursorRing.style.top = ringY + "px";
-    }
-
-    if (audioEnabled && filterNode && osc2 && audioCtx) {
-      const freq = 220 + (state.scrollSmooth / 5.0) * 620 + Math.abs(state.scrollVelocity) * 120;
-      filterNode.frequency.setTargetAtTime(Math.min(1600, freq), audioCtx.currentTime, 0.08);
-      osc2.frequency.setTargetAtTime(110.2 + state.scrollSmooth * 7.5, audioCtx.currentTime, 0.1);
-    }
-
-    state.time += dt;
-
-    if (gl && webglReady) {
-      gl.clearColor(0.015, 0.024, 0.052, 0.0);
+      gl.clearColor(0.043, 0.039, 0.035, 0.0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(uniforms.uTime, state.time);
       gl.uniform1f(uniforms.uScroll, state.scrollSmooth);
-      gl.uniform1f(uniforms.uVelocity, state.scrollVelocity);
       gl.uniform2f(uniforms.uMouse, state.mouseSmoothX, state.mouseSmoothY);
       gl.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
-      gl.uniform3fv(uniforms.uColorA, state.colorA);
-      gl.uniform3fv(uniforms.uColorB, state.colorB);
-      gl.uniform3fv(uniforms.uColorC, state.colorC);
       gl.drawArrays(gl.POINTS, 0, PARTICLE_COUNT);
+
+      requestAnimationFrame(tick);
     }
 
-    requestAnimationFrame(animate);
+    requestAnimationFrame(tick);
   }
-
-  requestAnimationFrame(animate);
 })();
