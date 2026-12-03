@@ -57,8 +57,8 @@ window.SITE_DATA = {
       links: {
         // Steam 商店页尚未创建；企划案经页内「发行商专属通道」索取，不在此放占位链接
       },
-      trailerType: "iframe", // 红棍 60 秒实机预告（Google Drive 公开预览）
-      trailerUrl: "https://drive.google.com/file/d/1TVUJu83dFGyxTYL3jAZeqcU9RMMHGCwl/preview",
+      trailerType: "iframe", // 红棍预告（YouTube 版，Paul 2026-12-03 指定替换原 Drive 链接）
+      trailerUrl: "https://www.youtube.com/embed/wTFOFZMy1OU",
       trailerLabel: "预告片 01:00",
       poster: "assets/posters/honggun.jpg",
     },
