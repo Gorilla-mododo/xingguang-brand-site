@@ -358,11 +358,20 @@
 
     mainInquiryForm.hidden = true;
     inquiryResult.hidden = false;
-    showToast("商务简报已生成");
+    showToast("简报已生成，请完成最后一步发送");
   });
 
-  document.getElementById("copyBriefBtn")?.addEventListener("click", () => {
-    copyText(latestBrief, "商务询盘简报");
+  document.getElementById("copyBriefBtn")?.addEventListener("click", async () => {
+    await copyText(latestBrief, "商务询盘简报");
+    showToast("简报已复制，去微信粘贴发送给 mododo163 就完成了");
+  });
+
+  document.getElementById("copyWechatBriefBtn")?.addEventListener("click", () => {
+    copyText(wechatId, "微信号");
+  });
+
+  mailtoBriefBtn?.addEventListener("click", () => {
+    showToast("已打开邮件客户端，在邮件里点「发送」才算提交成功");
   });
 
   document.getElementById("resetInquiryBtn")?.addEventListener("click", () => {

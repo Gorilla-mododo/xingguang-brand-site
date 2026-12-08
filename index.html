@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261203b" />
+  <link rel="stylesheet" href="styles.css?v=20261208a" />
 </head>
 <body>
   <a class="skip-link" href="#mainContent">跳至正文内容</a>
@@ -364,12 +364,13 @@
             </form>
 
             <div class="inquiry-result" id="inquiryResult" hidden>
-              <h4>商务简报已就绪</h4>
+              <h4>简报已生成，还差最后一步</h4>
               <p>尚未发送。请打开邮件客户端发送，或复制简报后到微信发送。</p>
               <pre class="brief-preview" id="briefPreview"></pre>
               <div class="result-actions">
-                <button type="button" class="btn btn-primary btn-sm" id="copyBriefBtn">一键复制发微信</button>
-                <a href="#" class="btn btn-secondary btn-sm" id="mailtoBriefBtn">用邮件发送</a>
+                <button type="button" class="btn btn-primary btn-sm" id="copyBriefBtn">复制简报，去微信发送</button>
+                <a href="#" class="btn btn-secondary btn-sm" id="mailtoBriefBtn">打开邮件发送</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copyWechatBriefBtn">复制微信号</button>
                 <button type="button" class="btn btn-ghost btn-sm" id="resetInquiryBtn">重新填写</button>
               </div>
             </div>
@@ -429,8 +430,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261203b" defer></script>
+  <script src="data.js?v=20261208a" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" defer></script>
-  <script src="engine.js?v=20261203b" defer></script>
+  <script src="engine.js?v=20261208a" defer></script>
 </body>
 </html>
