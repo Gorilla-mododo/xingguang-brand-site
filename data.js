@@ -44,6 +44,24 @@ window.SITE_DATA = {
      ------------------------------------------------------------------------ */
   games: [
     {
+      id: "game-00",
+      title: "猩光游戏 · 品牌宣传片《按下开始》",
+      subtitle: "XINGGUANG GAMES SHOWREEL — PRESS START",
+      genre: "厂牌作品集锦",
+      status: "2026 品牌宣传片 · 3 分钟实机集锦",
+      year: "2026",
+      accent: "linear-gradient(135deg, #0b1020 0%, #27356e 52%, #f5a623 100%)",
+      coverTag: "SHOWREEL",
+      pitch:
+        "3 分钟一口气看完猩光游戏全部作品：互动影游《唐人街第一红棍》、俯视角装甲射击《装甲奇兵》、仙侠当铺经营《玄天宝阁》，以及微信小游戏《小机器人送外卖》《勇者与史莱姆》。全实机画面集锦，点开直接播放。",
+      highlights: ["五款作品集锦", "全实机画面", "Steam / 微信小游戏"],
+      platforms: ["steam"],
+      links: {},
+      trailerType: "iframe", // 品牌宣传片（YouTube 版，Paul 2026-12-13 发布）
+      trailerUrl: "https://www.youtube.com/embed/dWD2pUj9t5g",
+      trailerLabel: "品牌宣传片 03:00",
+    },
+    {
       id: "game-01",
       title: "唐人街第一红棍",
       subtitle: "FIRST ENFORCER OF CHINATOWN",
