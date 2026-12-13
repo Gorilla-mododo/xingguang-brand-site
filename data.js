@@ -31,6 +31,7 @@ window.SITE_DATA = {
     portfolioLinks: [
       { label: "新片场 · 影视作品集", platform: "新片场", url: "https://www.xinpianchang.com/u16124584", badge: "VIDEO" },
       { label: "YouTube · AI Gorilla's Virtual Theater", platform: "YouTube", url: "https://www.youtube.com/@windletter9527", badge: "VIDEO" },
+      { label: "Bilibili · 猩光游戏品牌宣传片《按下开始》", platform: "Bilibili", url: "https://www.bilibili.com/video/BV1iuyMz5EhA/", badge: "VIDEO" },
       { label: "Steam · 《装甲奇兵》商店页", platform: "Steam", url: "https://store.steampowered.com/app/5472470/", badge: "GAME" },
       { label: "itch.io · 《装甲奇兵》", platform: "itch.io", url: "https://xingguanggames.itch.io/armored-raiders", badge: "GAME" },
       { label: "Gumroad · 《装甲奇兵》", platform: "Gumroad", url: "https://xingguanggames.gumroad.com/l/prpuni", badge: "GAME" },
