@@ -268,14 +268,14 @@ window.SITE_DATA = {
       category: "原创漫画 IP",
       role: "原创作者",
       year: "漫画 IP",
-      duration: "累计点击 20 亿+",
+      duration: "3 分钟动画短片",
       featured: false,
       accent: "linear-gradient(135deg, #061c24 0%, #0f4c5c 52%, #00ffad 100%)",
       summary:
-        "原创漫画 IP，累计点击 20 亿+，验证了从角色设定、世界观到长线连载叙事的完整 IP 孵化能力（版权已售出，本站仅作作者履历展示）。",
-      tags: ["原创 IP", "20 亿+ 点击", "长线连载叙事"],
+        "原创漫画 IP，累计点击 20 亿+。3 分钟动画短片《影子猫 动画化》已发布，点开可在本站直接播放（版权已售出，本站仅作作者履历展示）。",
+      tags: ["原创 IP", "20 亿+ 点击", "动画短片"],
       videoType: "iframe",
-      videoUrl: "https://player.bilibili.com/player.html?bvid=BV1gyRnBLEvW&page=1", // 《影子猫动画 片花》B站嵌入（Paul 2026-11-29 提供）
+      videoUrl: "https://www.youtube.com/embed/sY07kRQhfhM", // 《影子猫 动画化》YouTube 正片（Paul 2026-12-16 发布并指定上站）
       poster: "assets/posters/bili-shadowcat.jpg",
     },
     {
