@@ -76,7 +76,8 @@ window.SITE_DATA = {
       highlights: ["100+ 分支节点", "9 个结局", "单周目 9–12 小时"],
       platforms: ["steam"],
       links: {
-        // Steam 商店页尚未创建；企划案经页内「发行商专属通道」索取，不在此放占位链接
+        steam: "https://store.steampowered.com/app/5764340/", // 主游戏商店页（Paul 2026-12-16 建页）
+        steamDemo: "https://store.steampowered.com/app/5764510/", // Demo 商店页（Paul 2026-12-16 建页）
       },
       trailerType: "iframe", // 红棍预告（YouTube 版，Paul 2026-12-03 指定替换原 Drive 链接）
       trailerUrl: "https://www.youtube.com/embed/wTFOFZMy1OU",

@@ -68,6 +68,11 @@
             `<a class="plat-link" href="${g.links.steam}" target="_blank" rel="noopener">Steam 商店 ${ICON_ARROW_UP_RIGHT}</a>`
           );
         }
+        if (g.platforms.includes("steam") && g.links.steamDemo) {
+          platBtns.push(
+            `<a class="plat-link" href="${g.links.steamDemo}" target="_blank" rel="noopener">Steam Demo ${ICON_ARROW_UP_RIGHT}</a>`
+          );
+        }
         if (g.platforms.includes("taptap") && g.links.taptap) {
           platBtns.push(
             `<a class="plat-link" href="${g.links.taptap}" target="_blank" rel="noopener">TapTap ${ICON_ARROW_UP_RIGHT}</a>`
