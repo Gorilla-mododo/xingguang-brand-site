@@ -269,12 +269,12 @@ window.SITE_DATA = {
       category: "原创漫画 IP · 动画专栏",
       role: "原创作者",
       year: "漫画 IP",
-      duration: "动画剧集已完成 2 集 · 每集约 15 分钟",
+      duration: "动画化已启动 · 即将上线",
       featured: false,
       accent: "linear-gradient(135deg, #061c24 0%, #0f4c5c 52%, #00ffad 100%)",
       summary:
-        "原创漫画 IP，累计点击 20 亿+。本专栏持续更新《影子猫》的动画化动态：3 分钟动画短片《影子猫 动画化》已发布，点开可在本站直接播放；全新动画剧集已完成 2 集（每集约 15 分钟，含片头片尾），即将上线。（版权已售出，本站仅作作者履历展示。）",
-      tags: ["原创 IP", "20 亿+ 点击", "动画剧集制作中"],
+        "原创漫画 IP，累计点击 20 亿+。《影子猫》动画化已启动，即将上线，敬请期待；3 分钟动画短片《影子猫 动画化》已发布，点开可在本站直接播放。（版权已售出，本站仅作作者履历展示。）",
+      tags: ["原创 IP", "20 亿+ 点击", "动画化已启动"],
       videoType: "iframe",
       videoUrl: "https://www.youtube.com/embed/sY07kRQhfhM", // 《影子猫 动画化》YouTube 正片（Paul 2026-12-16 发布并指定上站）
       poster: "assets/posters/bili-shadowcat.jpg",
