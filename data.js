@@ -269,14 +269,14 @@ window.SITE_DATA = {
       category: "原创漫画 IP · 动画专栏",
       role: "原创作者",
       year: "漫画 IP",
-      duration: "动画化已启动 · 即将上线",
+      duration: "第 1 集已上线 · 连载中",
       featured: false,
       accent: "linear-gradient(135deg, #061c24 0%, #0f4c5c 52%, #00ffad 100%)",
       summary:
-        "原创漫画 IP，累计点击 20 亿+。《影子猫》动画化已启动，即将上线，敬请期待；3 分钟动画短片《影子猫 动画化》已发布，点开可在本站直接播放。（版权已售出，本站仅作作者履历展示。）",
-      tags: ["原创 IP", "20 亿+ 点击", "动画化已启动"],
+        "原创漫画 IP，累计点击 20 亿+。《影子猫》动画第 1 集《那吉出村》已上线（YouTube / B站同步），为爱发电，努力周更，点开可在本站直接播放正片；3 分钟动画短片《影子猫 动画化》亦已发布。（版权已售出，本站仅作作者履历展示。）",
+      tags: ["原创 IP", "20 亿+ 点击", "第 1 集已上线"],
       videoType: "iframe",
-      videoUrl: "https://www.youtube.com/embed/sY07kRQhfhM", // 《影子猫 动画化》YouTube 正片（Paul 2026-12-16 发布并指定上站）
+      videoUrl: "https://www.youtube.com/embed/ZmjDDy5BMt0", // 《影子猫》动画第 1 集《那吉出村》YouTube 正片（2026-12-19 上线）
       poster: "assets/posters/bili-shadowcat.jpg",
     },
     {
