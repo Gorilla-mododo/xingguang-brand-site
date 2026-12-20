@@ -45,6 +45,19 @@ window.SITE_DATA = {
      ------------------------------------------------------------------------ */
   animations: [
     {
+      id: "anime-cat-guardian",
+      title: "《猫是人类的守护神》",
+      category: "原创 AI 动画短片",
+      role: "导演",
+      year: "2026",
+      poster: "assets/posters/bili-catguardian.jpg",
+      summary:
+        "8 分钟 AI 动画短片。她以为一直是自己在照顾猫，其实猫才是那个默默守护她的人。参加可灵 Kling 4.5 Preview 动画创作大赛。",
+      episodes: [
+        { title: "正片", bvid: "BV1EsUpzNEbB", duration: "08:41" },
+      ],
+    },
+    {
       id: "anime-shadowcat",
       title: "《影子猫》动画",
       category: "原创漫画 IP · 动画剧集",
