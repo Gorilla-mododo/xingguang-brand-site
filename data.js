@@ -277,6 +277,9 @@ window.SITE_DATA = {
       tags: ["原创 IP", "20 亿+ 点击", "第 1 集已上线"],
       videoType: "iframe",
       videoUrl: "https://www.youtube.com/embed/ZmjDDy5BMt0", // 《影子猫》动画第 1 集《那吉出村》YouTube 正片（2026-12-19 上线）
+      links: {
+        bilibili: "https://www.bilibili.com/video/BV1kcU5zUEvK/", // 《影子猫》第 1 集 B 站版（Paul 2026-12-19 发布，2026-12-20 提供链接）
+      },
       poster: "assets/posters/bili-shadowcat.jpg",
     },
     {

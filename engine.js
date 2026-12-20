@@ -210,6 +210,7 @@
               <button type="button" class="btn btn-secondary btn-sm" data-play-film="${f.id}">
                 <span>播放片段</span>
               </button>
+              ${f.links && f.links.bilibili ? `<a class="btn btn-secondary btn-sm" href="${f.links.bilibili}" target="_blank" rel="noopener"><span>B 站观看</span></a>` : ""}
             </div>
           </article>
         `
