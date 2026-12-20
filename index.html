@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261208a" />
+  <link rel="stylesheet" href="styles.css?v=20261220a" />
 </head>
 <body>
   <a class="skip-link" href="#mainContent">跳至正文内容</a>
@@ -190,6 +190,24 @@
         </div>
 
         <div class="screening-room" id="filmsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3b. 动画作品集 — B 站视频专区（点击进入放映页选集播放）
+         ==================================================================== -->
+    <section class="section section-bordered" id="animations">
+      <div class="container">
+        <div class="section-header-split">
+          <div class="section-intro">
+            <h2 class="section-heading">动画作品集</h2>
+            <p class="section-lead">
+              动画作品专区，全部托管在哔哩哔哩。点击任意作品进入放映页，可选集直接播放。
+            </p>
+          </div>
+        </div>
+
+        <div class="anime-grid" id="animationsGrid"></div>
       </div>
     </section>
 
@@ -432,6 +450,6 @@
 
   <script src="data.js?v=20261220a" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" defer></script>
-  <script src="engine.js?v=20261216b" defer></script>
+  <script src="engine.js?v=20261220a" defer></script>
 </body>
 </html>

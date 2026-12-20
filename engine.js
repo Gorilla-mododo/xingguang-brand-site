@@ -237,6 +237,25 @@
     });
   }
 
+  // 2.25 Animations Collection (Bilibili zone -> watch.html)
+  const animationsGrid = document.getElementById("animationsGrid");
+  if (animationsGrid && DATA.animations && DATA.animations.length) {
+    animationsGrid.innerHTML = DATA.animations
+      .map(
+        (a) => `
+        <a class="anime-card" href="watch.html?id=${a.id}">
+          ${a.poster ? `<img class="anime-card-poster" src="${a.poster}" alt="${a.title} 海报" loading="lazy" />` : ""}
+          <div class="anime-card-body">
+            <h4>${a.title}</h4>
+            <span class="anime-card-meta">${a.category} · ${a.year} · 全 ${a.episodes.length} 集</span>
+            <p>${a.summary}</p>
+            <span class="anime-card-cta">进入放映页 →</span>
+          </div>
+        </a>`
+      )
+      .join("");
+  }
+
   // 2.3 Consulting Services Ledger
   const servicesGrid = document.getElementById("servicesGrid");
   if (servicesGrid) {

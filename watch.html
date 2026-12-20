@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>动画放映页 · 猩光闪闪</title>
+  <link rel="stylesheet" href="styles.css?v=20261220a" />
+  <style>
+    .watch-wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    .watch-back { display: inline-block; margin-bottom: 20px; text-decoration: none; }
+    .watch-player { position: relative; width: 100%; padding-top: 56.25%; background: #000; border-radius: 12px; overflow: hidden; }
+    .watch-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .watch-episodes { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 8px; }
+    .watch-episodes button.active { outline: 2px solid currentColor; }
+    .watch-now { margin: 14px 0 4px; font-weight: 600; }
+    .watch-bili-link { display: inline-block; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <main class="watch-wrap">
+    <a class="watch-back btn btn-ghost btn-sm" href="index.html#animations">← 返回动画作品集</a>
+    <h1 id="watchTitle">加载中…</h1>
+    <p id="watchMeta"></p>
+    <div class="watch-player">
+      <iframe id="watchPlayer" src="" scrolling="no" allowfullscreen="true" allow="autoplay; fullscreen" title="Bilibili 播放器"></iframe>
+    </div>
+    <p class="watch-now" id="watchNow"></p>
+    <div class="watch-episodes" id="watchEpisodes"></div>
+    <a class="watch-bili-link btn btn-secondary btn-sm" id="watchBiliLink" href="#" target="_blank" rel="noopener">在 B 站打开本集 →</a>
+    <p id="watchSummary" style="margin-top:18px;"></p>
+  </main>
+  <script src="data.js?v=20261220a"></script>
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get("id");
+      var work = ((window.SITE_DATA && SITE_DATA.animations) || []).find(function (a) { return a.id === id; });
+      var titleEl = document.getElementById("watchTitle");
+      if (!work) {
+        titleEl.textContent = "没有找到这部作品";
+        document.getElementById("watchNow").textContent = "请从动画作品集重新进入。";
+        return;
+      }
+      document.title = work.title + " · 动画放映页 · 猩光闪闪";
+      titleEl.textContent = work.title;
+      document.getElementById("watchMeta").textContent = work.category + " · " + work.year + " · " + work.role;
+      document.getElementById("watchSummary").textContent = work.summary;
+      var player = document.getElementById("watchPlayer");
+      var nowEl = document.getElementById("watchNow");
+      var linkEl = document.getElementById("watchBiliLink");
+      var listEl = document.getElementById("watchEpisodes");
+      function play(ep, btn) {
+        player.src = "https://player.bilibili.com/player.html?bvid=" + ep.bvid + "&page=1&high_quality=1&danmaku=0";
+        nowEl.textContent = "正在播放：" + ep.title + (ep.duration ? "（" + ep.duration + "）" : "");
+        linkEl.href = "https://www.bilibili.com/video/" + ep.bvid + "/";
+        listEl.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
+        if (btn) btn.classList.add("active");
+      }
+      work.episodes.forEach(function (ep, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-secondary btn-sm";
+        b.textContent = ep.title;
+        b.addEventListener("click", function () { play(ep, b); });
+        listEl.appendChild(b);
+        if (i === 0) play(ep, b);
+      });
+    })();
+  </script>
+</body>
+</html>

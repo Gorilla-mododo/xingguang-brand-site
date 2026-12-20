@@ -1694,3 +1694,14 @@ button.plat-link {
   border: 1px solid var(--line-subtle);
   background: var(--bg-elevated);
 }
+
+/* ===== 动画作品集（B 站专区） ===== */
+.anime-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.anime-card { display: block; text-decoration: none; color: inherit; border: 1px solid rgba(127,127,127,.25); border-radius: 14px; overflow: hidden; transition: transform .18s ease, box-shadow .18s ease; }
+.anime-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.18); }
+.anime-card-poster { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.anime-card-body { padding: 16px 18px 18px; }
+.anime-card-body h4 { margin: 0 0 6px; font-size: 1.1rem; }
+.anime-card-meta { display: block; opacity: .65; font-size: .85rem; margin-bottom: 8px; }
+.anime-card-body p { margin: 0 0 12px; font-size: .92rem; line-height: 1.6; opacity: .85; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.anime-card-cta { font-weight: 600; font-size: .9rem; }
