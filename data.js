@@ -68,6 +68,7 @@ window.SITE_DATA = {
         "原创漫画 IP《影子猫》（累计点击 20 亿+）动画版。那吉背着午饭出村，一路上麻烦不断。为爱发电制作中，做完一集发一集。（版权已售出，本站仅作作者履历展示。）",
       episodes: [
         { title: "第 1 集《那吉出村》", bvid: "BV1kcU5zUEvK", duration: "13:13" },
+        { title: "第 2 集《小岛和仙人》", bvid: "BV13MSGzFEf6", duration: "12:53" },
       ],
     },
   ],
