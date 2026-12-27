@@ -49,9 +49,16 @@
       var linkEl = document.getElementById("watchBiliLink");
       var listEl = document.getElementById("watchEpisodes");
       function play(ep, btn) {
-        player.src = "https://player.bilibili.com/player.html?bvid=" + ep.bvid + "&page=1&high_quality=1&danmaku=0";
+        if (ep.yt) {
+          player.src = "https://www.youtube.com/embed/" + ep.yt;
+          linkEl.href = "https://youtu.be/" + ep.yt;
+          linkEl.textContent = "在 YouTube 打开本集 →";
+        } else {
+          player.src = "https://player.bilibili.com/player.html?bvid=" + ep.bvid + "&page=1&high_quality=1&danmaku=0";
+          linkEl.href = "https://www.bilibili.com/video/" + ep.bvid + "/";
+          linkEl.textContent = "在 B 站打开本集 →";
+        }
         nowEl.textContent = "正在播放：" + ep.title + (ep.duration ? "（" + ep.duration + "）" : "");
-        linkEl.href = "https://www.bilibili.com/video/" + ep.bvid + "/";
         listEl.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
         if (btn) btn.classList.add("active");
       }

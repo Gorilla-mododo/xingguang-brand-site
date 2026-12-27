@@ -58,6 +58,19 @@ window.SITE_DATA = {
       ],
     },
     {
+      id: "anime-xiangliu",
+      title: "《相柳九梦》",
+      category: "原创奇幻动作动画",
+      role: "导演",
+      year: "2026",
+      poster: "assets/posters/yt-xiangliu.jpg",
+      summary:
+        "原创奇幻动作动画，取材上古神话九头蛇相柳：九头各做一梦，猎人须先入梦破梦，才能斩下那颗头。第一梦《焚金》：陈野在京都金阁寺被白脸怪物追猎，与数千年前的猎人隔空联手。原创主题歌《一声入水》。九梦系列，陆续更新。",
+      episodes: [
+        { title: "第一梦《焚金》", yt: "UuwSCdQ1ky8", duration: "05:57" },
+      ],
+    },
+    {
       id: "anime-shadowcat",
       title: "《影子猫》动画",
       category: "原创漫画 IP · 动画剧集",
