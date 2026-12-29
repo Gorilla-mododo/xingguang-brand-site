@@ -45,6 +45,19 @@ window.SITE_DATA = {
      ------------------------------------------------------------------------ */
   animations: [
     {
+      id: "anime-lone-avenger",
+      title: "《复仇者没有联盟》THE LONE AVENGER",
+      category: "原创 AI 动画短片",
+      role: "导演",
+      year: "2026",
+      poster: "assets/posters/yt-loneavenger.jpg",
+      summary:
+        "9 分钟赛博武士复仇短片。战国雪夜，白鹭家最后的武士苍真被夺去右臂与家传苍瞳玉，醒来已在 2077 年的霓虹地下城——接上军用义肢、把剑术练进齿轮与液压，再提着高频刃穿回过去，登上天守阁复仇。全程由 Higgsfield Anime Studio 制作。",
+      episodes: [
+        { title: "正片", yt: "dvZB4pvdYzg", duration: "09:57" },
+      ],
+    },
+    {
       id: "anime-cat-guardian",
       title: "《猫是人类的守护神》",
       category: "原创 AI 动画短片",
