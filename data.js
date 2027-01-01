@@ -45,6 +45,19 @@ window.SITE_DATA = {
      ------------------------------------------------------------------------ */
   animations: [
     {
+      id: "anime-war-of-the-galaxy",
+      title: "《星河之战》WAR OF THE GALAXY",
+      category: "原创 AI 动画短片",
+      role: "导演",
+      year: "2027",
+      poster: "assets/posters/yt-warofgalaxy.jpg",
+      summary:
+        "8 分钟 3D 科幻短片。面包师林麦被一则高薪广告招去矿星「清理害虫」，到了才发现所谓的害虫是铺天盖地的虫群；他和矿工老铁一起，在虫潮里杀出一条生路。",
+      episodes: [
+        { title: "正片", yt: "y3jMJZEnq2c", duration: "08:02" },
+      ],
+    },
+    {
       id: "anime-lone-avenger",
       title: "《复仇者没有联盟》THE LONE AVENGER",
       category: "原创 AI 动画短片",
