@@ -108,6 +108,7 @@ window.SITE_DATA = {
       episodes: [
         { title: "第 1 集《那吉出村》", bvid: "BV1kcU5zUEvK", duration: "13:13" },
         { title: "第 2 集《小岛和仙人》", bvid: "BV13MSGzFEf6", duration: "12:53" },
+        { title: "第 3 集《初到船村》", bvid: "BV1YqmNzuEzN", duration: "12:59" },
       ],
     },
   ],
